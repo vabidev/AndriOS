@@ -54,8 +54,8 @@ final class BootAnimation {
         float e = 1 - pow4(1 - seg(t, 0.3f, 0.9f));
         float snap = seg(t, 0.96f, HIT) * seg(t, 0.96f, HIT);
         float dt = t - HIT;
-        float wobble = dt > 0 ? (float) (Math.exp(-4.6 * dt) * Math.sin(21 * dt)) : 0;
-        float skew = dt > 0 ? (float) (5 * Math.exp(-4 * dt) * Math.sin(15 * dt)) : 0;
+        // Dies away to nothing before INTRO: what the picture holds still in is the logo itself.
+        float wobble = dt > 0 ? (float) (Math.exp(-4.6 * dt) * Math.sin(21 * dt)) * (1 - seg(dt, 0.5f, 0.9f)) : 0;
         float stretch = dt < 0 ? 0.16f * (1 - seg(t, 0.3f, 0.9f)) * (1 - seg(t, 0.3f, 0.9f)) : 0;
         float dy = (1 - e) * 125 + (1 - snap) * 7, dx = (1 - snap) * 9;
 
@@ -64,7 +64,6 @@ final class BootAnimation {
         c.scale(unit, unit);
         c.save();
         c.translate(0, 25);
-        c.skew((float) Math.tan(Math.toRadians(skew)), 0);
         c.scale(1 + 0.17f * wobble - stretch * 0.6f, 1 - 0.17f * wobble + stretch);
         c.translate(0, -25);
         if (t >= 0.3f) {
