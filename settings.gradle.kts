@@ -17,6 +17,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "iDroid"
+rootProject.name = "AndriOS"
 include(":app", ":hidden-api")
 project(":hidden-api").projectDir = file("app/hidden-api")

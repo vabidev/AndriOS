@@ -327,7 +327,6 @@
     <string name="about_source">Source code</string>
     <string name="about_releases">All releases</string>
     <string name="about_firmware">The iOS firmware is Apple\'s software, downloaded from Apple\'s servers and used under Apple\'s license; AndriOS contains none of it. AndriOS is not affiliated with Apple or Google.</string>
-    <string name="about_trademark">The name AndriOS and its picture are the project\'s: the license of the code grants no rights to them (TRADEMARKS.md in the source).</string>
     <string name="licenses_body">AndriOS is free software: you can pass it on and change it under the GNU General Public License, version 3 or (at your option) any later version. It comes with no warranty.</string>
     <string name="licenses_gpl">GNU General Public License</string>
     <string name="licenses_notices">Notices of the parts</string>
@@ -448,4 +447,5 @@
     <string name="settings_priv_status_shizuku_root">Active (Shizuku Root)</string>
     <string name="settings_priv_status_shizuku_adb">Active (Shizuku ADB)</string>
     <string name="settings_priv_status_waiting">%1$s · Not connected</string>
+    <string name="about_fork">AndriOS is a fork of iDroid, by tiann and contributors, under the GNU GPL v3 or later. It is not official and not endorsed by the original project.</string>
 </resources>

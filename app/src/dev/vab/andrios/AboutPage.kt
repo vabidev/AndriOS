@@ -55,7 +55,7 @@ internal class AboutPage(a: SettingsActivity) : SettingsPage(a) {
                 web(R.string.about_releases, UpdateCheck.SOURCE + "/releases", "versions download 发布 下载"),
                 link(R.string.settings_licenses, keywords = "open source gpl 开源") { a.open(Pages.LICENSES) },
             ),
-            footer = text(R.string.about_firmware) + "\n\n" + text(R.string.about_trademark),
+            footer = text(R.string.about_firmware) + "\n\n" + text(R.string.about_fork),
         ),
     )
 

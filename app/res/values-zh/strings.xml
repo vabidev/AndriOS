@@ -323,7 +323,6 @@
     <string name="about_source">源代码</string>
     <string name="about_releases">所有版本</string>
     <string name="about_firmware">iOS 固件是 Apple 的软件，从 Apple 的服务器下载，按 Apple 的许可协议使用；AndriOS 本身不含任何固件。AndriOS 与 Apple、Google 均无关联。</string>
-    <string name="about_trademark">AndriOS 的名称和图标属于本项目：代码的许可证不授予对它们的任何权利（见源代码中的 TRADEMARKS.md）。</string>
     <string name="licenses_body">AndriOS 是自由软件：你可以按 GNU 通用公共许可证第 3 版或（由你选择）任何更新的版本分发和修改它。它不提供任何担保。</string>
     <string name="licenses_gpl">GNU 通用公共许可证</string>
     <string name="licenses_notices">各组件的许可声明</string>

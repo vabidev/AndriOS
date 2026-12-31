@@ -1827,7 +1827,10 @@ final class PanelView extends SurfaceView implements SurfaceHolder.Callback, Pan
     private float iosShown(long now) {
         if (!up(now)) {
             splashFade = 0;
-            if (!bootShown && splashStart == 0 && now - downSince >= SPLASH_AFTER_MS) splashStart = now;
+            if (!bootShown && splashStart == 0 && now - downSince >= SPLASH_AFTER_MS) {
+                splashStart = now;
+                sideButtonHandler.postDelayed(this::bootPop, (long) (BootAnimation.HIT * 1000));
+            }
         } else if (splashStart != 0) {
             if (splashFade == 0 && homeShown(now) && now - splashStart >= (long) (BootAnimation.INTRO * 1000))
                 splashFade = now;
@@ -1882,14 +1885,31 @@ final class PanelView extends SurfaceView implements SurfaceHolder.Callback, Pan
         return splashFade == 0 ? 0 : Math.min(1, (float) (now - splashFade) / SPLASH_FADE_MS);
     }
 
+    /** The sound of the halves meeting, where the phone's ringer is on and the panel is in sight. */
+    private void bootPop() {
+        android.media.AudioManager audio = getContext().getSystemService(android.media.AudioManager.class);
+        if (!isShown() || audio == null || audio.getRingerMode() != android.media.AudioManager.RINGER_MODE_NORMAL) return;
+        android.media.MediaPlayer pop = android.media.MediaPlayer.create(getContext(), R.raw.boot_pop,
+                new android.media.AudioAttributes.Builder()
+                        .setUsage(android.media.AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                        .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build(), audio.generateAudioSessionId());
+        if (pop == null) return;
+        pop.setOnCompletionListener(android.media.MediaPlayer::release);
+        pop.start();
+    }
+
     /** The animation `t` seconds in, over the panel; under it, once its story is told, the status. */
     private void drawSplash(Canvas c, float t, float opacity) {
         int saved = opacity < 1 ? c.saveLayerAlpha(screen, (int) (255 * opacity)) : c.save();
-        c.drawColor(Color.BLACK);
+        boolean dark = (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+                != android.content.res.Configuration.UI_MODE_NIGHT_NO;
+        c.drawColor(dark ? Color.BLACK : Color.WHITE);
+        textPaint.setColor(dark ? Color.LTGRAY : Color.DKGRAY);
         float scale = Math.min(screen.width(), screen.height());
         float unit = scale * SPLASH_WIDTH / BootAnimation.WIDTH;
         float cy = screen.centerY() - (BootAnimation.TOP + BootAnimation.BOTTOM) / 2 * unit;
-        animation.draw(c, screen.centerX(), cy, unit, t);
+        animation.draw(c, screen.centerX(), cy, unit, t, dark);
         float told = Math.max(0, Math.min(1, (t - BootAnimation.INTRO + 0.6f) / 0.6f));
         if (told > 0) {
             float y = cy + BootAnimation.BOTTOM * unit + scale * 0.14f;
@@ -1916,6 +1936,8 @@ final class PanelView extends SurfaceView implements SurfaceHolder.Callback, Pan
             c.restore();
         }
         c.restoreToCount(saved);
+        textPaint.setColor(Color.LTGRAY);
+        textPaint.setAlpha(255);
     }
 
     // ---- the link (its reader thread) ----

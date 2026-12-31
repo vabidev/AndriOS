@@ -308,7 +308,6 @@
     <string name="about_source">Zdrojový kód</string>
     <string name="about_releases">Všechna vydání</string>
     <string name="about_firmware">Firmware iOS je software společnosti Apple stažený ze serverů Apple a používaný pod licencí Apple; AndriOS žádný neobsahuje. AndriOS není spojen se společností Apple ani Google.</string>
-    <string name="about_trademark">Název AndriOS a jeho obrázek patří projektu: licence kódu k nim neuděluje žádná práva (TRADEMARKS.md ve zdrojovém kódu).</string>
     <string name="licenses_body">AndriOS je svobodný software: můžete jej šířit a upravovat pod licencí GNU General Public License verze 3 nebo (podle vašeho uvážení) jakékoli novější verze. Poskytuje se bez jakékoli záruky.</string>
     <string name="licenses_gpl">GNU General Public License</string>
     <string name="licenses_notices">Upozornění k součástem</string>

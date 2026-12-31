@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#000000</color>
+    <color name="ic_launcher_background">#FFFFFF</color>
+    <color name="logo_left">#2B2BD6</color>
+    <color name="logo_right">#FF5A4F</color>
 
     <!-- What Android draws of the settings and the guide itself, before and around them:
          the same as in the kit's Palette (ui/Theme.kt). -->

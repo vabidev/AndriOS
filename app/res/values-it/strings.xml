@@ -298,7 +298,6 @@
     <string name="about_source">Codice sorgente</string>
     <string name="about_releases">Tutte le versioni</string>
     <string name="about_firmware">Il firmware di iOS è software di Apple, scaricato dai server di Apple e usato secondo la licenza di Apple; AndriOS non ne contiene nulla. AndriOS non è affiliato ad Apple né a Google.</string>
-    <string name="about_trademark">Il nome AndriOS e la sua immagine sono del progetto: la licenza del codice non concede diritti su di essi (TRADEMARKS.md nel codice sorgente).</string>
     <string name="licenses_body">AndriOS è software libero: puoi ridistribuirlo e modificarlo sotto la GNU General Public License, versione 3 o (a tua scelta) qualsiasi versione successiva. Viene fornito senza garanzia.</string>
     <string name="licenses_gpl">GNU General Public License</string>
     <string name="licenses_notices">Avvisi dei componenti</string>
