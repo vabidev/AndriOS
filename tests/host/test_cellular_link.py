@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 
-PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/idroid/panel"
+PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/vab/andrios"
 
 STUBS = {
     "android.Manifest": """
@@ -132,11 +132,11 @@ STUBS = {
     "android.util.Log": """
         public static int w(String tag, String msg, Throwable tr) { return 0; }
     """,
-    "dev.idroid.panel.Device": """
+    "dev.vab.andrios.Device": """
         PHONE;
         public static Device current(android.content.Context c) { return PHONE; }
     """,
-    "dev.idroid.panel.BatteryLink": """
+    "dev.vab.andrios.BatteryLink": """
         public static byte[] last;
         public static int posts;
         static void post(android.content.Context c, byte[] data) {
@@ -147,7 +147,7 @@ STUBS = {
 }
 
 DRIVER = """
-package dev.idroid.panel;
+package dev.vab.andrios;
 
 import android.content.Context;
 import android.net.ConnectivityManager;
@@ -199,7 +199,7 @@ public final class CellularLinkReplay {
 
         Field simsF = CellularLink.class.getDeclaredField("sims");
         simsF.setAccessible(true);
-        Class<?> simCls = Class.forName("dev.idroid.panel.CellularLink$Sim");
+        Class<?> simCls = Class.forName("dev.vab.andrios.CellularLink$Sim");
         Constructor<?> simCtor = simCls.getDeclaredConstructor(CellularLink.class, int.class);
         simCtor.setAccessible(true);
         Object sim = simCtor.newInstance(link, 1);
@@ -283,7 +283,7 @@ class CellularLinkTest(unittest.TestCase):
                 java_file = pkg_dir / (name + ".java")
                 java_file.write_text(f"{header} {{{body}}}\n", encoding="utf-8")
                 sources.append(str(java_file))
-            driver_file = src / "dev/idroid/panel/CellularLinkReplay.java"
+            driver_file = src / "dev/vab/andrios/CellularLinkReplay.java"
             driver_file.write_text(DRIVER, encoding="utf-8")
             sources.append(str(driver_file))
             sources.append(str(PANEL / "CellularLink.java"))
@@ -293,7 +293,7 @@ class CellularLinkTest(unittest.TestCase):
                 check=True,
             )
             result = subprocess.run(
-                ["java", "-cp", str(cls), "dev.idroid.panel.CellularLinkReplay"],
+                ["java", "-cp", str(cls), "dev.vab.andrios.CellularLinkReplay"],
                 capture_output=True, text=True,
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

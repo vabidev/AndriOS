@@ -27,19 +27,19 @@ STUBS = {
     """,
     "android.os.Looper": "public static Looper getMainLooper() { return new Looper(); }",
     "android.util.Log": "public static int i(String tag, String msg) { return 0; }",
-    "dev.idroid.panel.Device": """
+    "dev.vab.andrios.Device": """
         WATCH;
         public java.io.File home(android.content.Context c) { return new java.io.File("."); }
     """,
-    "dev.idroid.panel.PanelView": "public boolean isPanelOn() { return false; }",
-    "dev.idroid.panel.PanelLink": "public void keyPair(int p, int u1, boolean d1, int u2, boolean d2) {}",
-    "dev.idroid.panel.Pin": """
+    "dev.vab.andrios.PanelView": "public boolean isPanelOn() { return false; }",
+    "dev.vab.andrios.PanelLink": "public void keyPair(int p, int u1, boolean d1, int u2, boolean d2) {}",
+    "dev.vab.andrios.Pin": """
         public static String[] wrap(String... args) { return args; }
         public static String[] wrap(boolean pin, String... args) { return args; }
     """,
 }
 
-DRIVER = """package dev.idroid.panel;
+DRIVER = """package dev.vab.andrios;
 import java.io.File;
 import java.nio.file.Files;
 
@@ -106,13 +106,13 @@ class WatchTimerWakeTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for name, body in STUBS.items():
-                if name.startswith("dev.idroid.panel."):
-                    pkg_dir = root / "dev/idroid/panel"
+                if name.startswith("dev.vab.andrios."):
+                    pkg_dir = root / "dev/vab/andrios"
                     pkg_dir.mkdir(parents=True, exist_ok=True)
                     cls = name.rsplit(".", 1)[1]
                     kind = "enum" if cls == "Device" else "class"
                     (pkg_dir / f"{cls}.java").write_text(
-                        f"package dev.idroid.panel; public {kind} {cls} {{\n{body}\n}}\n",
+                        f"package dev.vab.andrios; public {kind} {cls} {{\n{body}\n}}\n",
                         encoding="utf-8",
                     )
                 else:
@@ -121,7 +121,7 @@ class WatchTimerWakeTest(unittest.TestCase):
             subprocess.run(["javac", "--release", "8", "-encoding", "UTF-8", "-d", tmp,
                             *root.rglob("*.java"), PANEL / "WatchTimerWake.java"],
                            check=True, timeout=30)
-            subprocess.run(["java", "-cp", tmp, "dev.idroid.panel.Probe"], check=True, timeout=15)
+            subprocess.run(["java", "-cp", tmp, "dev.vab.andrios.Probe"], check=True, timeout=15)
 
 
 if __name__ == "__main__":

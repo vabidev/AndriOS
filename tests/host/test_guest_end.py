@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-PANEL = ROOT / "app/src/dev/idroid/panel"
+PANEL = ROOT / "app/src/dev/vab/andrios"
 
 
 def block(source, signature):
@@ -59,7 +59,7 @@ STUBS = {
                 try { do Thread.sleep(Math.min(ms, 5)); while (held); } catch (InterruptedException e) { throw new AssertionError(e); }
             }
         }""",
-    "dev/idroid/panel/Stubs.java": """package dev.idroid.panel;
+    "dev/vab/andrios/Stubs.java": """package dev.vab.andrios;
         import android.content.Context;
         class BackgroundService { static volatile boolean running; static void stop() { running = false; } }
         class WifiLink { static void stop() {} }
@@ -76,7 +76,7 @@ STUBS = {
             boolean iphone() { return this == PHONE; } }""",
 }
 
-KERNEL = r"""package dev.idroid.panel;
+KERNEL = r"""package dev.vab.andrios;
 import android.content.Context;
 import android.os.SystemClock;
 import android.util.Log;
@@ -336,7 +336,7 @@ class GuestEndTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             files = dict(STUBS)
-            files["dev/idroid/panel/Kernel.java"] = KERNEL.replace(
+            files["dev/vab/andrios/Kernel.java"] = KERNEL.replace(
                 "__REAL__", "\n\n    ".join(block(source, s) for s in REAL))
             for name, text in files.items():
                 path = root / "src" / name
@@ -345,7 +345,7 @@ class GuestEndTest(unittest.TestCase):
             subprocess.run(["javac", "--release", "8", "-Xlint:-options", "-encoding", "UTF-8", "-d", str(root / "classes")]
                            + [str(root / "src" / n) for n in files]
                            + [str(PANEL / n) for n in ("BootStats.java", "BootWait.java")], check=True, timeout=60)
-            subprocess.run(["java", "-cp", str(root / "classes"), "dev.idroid.panel.Kernel", d], check=True, timeout=60)
+            subprocess.run(["java", "-cp", str(root / "classes"), "dev.vab.andrios.Kernel", d], check=True, timeout=60)
 
 
 if __name__ == "__main__":

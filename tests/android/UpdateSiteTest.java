@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-package dev.idroid.panel;
+package dev.vab.andrios;
 
 public class UpdateSiteTest {
     public static void main(String[] args) {

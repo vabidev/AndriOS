@@ -7,10 +7,10 @@ import unittest
 
 from test_panel_fallback_publication import block
 
-PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/idroid/panel"
+PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/vab/andrios"
 
 JAVA = r"""
-package dev.idroid.panel;
+package dev.vab.andrios;
 import java.io.*;
 import java.nio.*;
 import java.util.concurrent.*;
@@ -110,7 +110,7 @@ class TorchReconnectTest(unittest.TestCase):
             path.write_text(JAVA.replace("__LINK__", "\n".join(link)), encoding="utf-8")
             subprocess.run(["javac", "--release", "8", "-encoding", "UTF-8", "-d", tmp,
                             path, PANEL / "TorchLinkState.java", PANEL / "BootWait.java"], check=True, timeout=30)
-            subprocess.run(["java", "-cp", tmp, "dev.idroid.panel.TorchLink"], check=True, timeout=15)
+            subprocess.run(["java", "-cp", tmp, "dev.vab.andrios.TorchLink"], check=True, timeout=15)
 
 
 if __name__ == "__main__":

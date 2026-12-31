@@ -74,7 +74,7 @@ class Resize {
 class PanelRedrawTest(unittest.TestCase):
     @unittest.skipUnless(shutil.which("javac") and shutil.which("java"), "requires JDK")
     def test_idle_panel_retries_a_failed_final_clear_once(self):
-        src = (ROOT / "app/src/dev/idroid/panel/PanelView.java").read_text()
+        src = (ROOT / "app/src/dev/vab/andrios/PanelView.java").read_text()
         methods = block(src, "public void surfaceChanged(") + "\n" + block(src, "private void settleSurface(")
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "Resize.java"

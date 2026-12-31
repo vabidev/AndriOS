@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import unittest
 
-PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/idroid/panel"
+PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/vab/andrios"
 
 STUBS = {
     "android.os.Build": "public static class VERSION { public static final int SDK_INT = 35; }",
@@ -202,12 +202,12 @@ STUBS = {
         public interface AnimatorUpdateListener { void onAnimationUpdate(ValueAnimator a); }
     """,
     "android.view.animation.DecelerateInterpolator": "public DecelerateInterpolator() {} public DecelerateInterpolator(float f) {}",
-    "dev.idroid.panel.PanelLink": """
+    "dev.vab.andrios.PanelLink": """
         static final int USAGE_HOME = 0x40, USAGE_POWER = 0x30;
         void key(int usage, boolean down) {}
         void wheel(float delta) {}
     """,
-    "dev.idroid.panel.PanelView": """
+    "dev.vab.andrios.PanelView": """
         static final float WATCH_CORNER = 0.22f;
         void onLayout(Runnable r) {}
         void screen(android.graphics.RectF r) {}
@@ -215,17 +215,17 @@ STUBS = {
         void pose(android.graphics.Matrix m, boolean back) {}
         float pixelScale() { return 1f; }
     """,
-    "dev.idroid.panel.WatchActivity": """
+    "dev.vab.andrios.WatchActivity": """
         boolean isInPictureInPictureMode() { return false; }
     """,
-    "dev.idroid.panel.WatchSettings": """
+    "dev.vab.andrios.WatchSettings": """
         static android.os.Bundle appearance(android.content.Context c, android.os.Bundle b) {
             return new android.os.Bundle();
         }
     """,
 }
 
-DRIVER = """package dev.idroid.panel;
+DRIVER = """package dev.vab.andrios;
 
 import android.content.Context;
 import android.graphics.Matrix;
@@ -367,12 +367,12 @@ class WatchCaseCrownTest(unittest.TestCase):
             folder = Path(tmp)
             for qualified, body in STUBS.items():
                 package, name = qualified.rsplit(".", 1)
-                extra = " extends View" if qualified == "dev.idroid.panel.PanelView" else ""
-                if qualified == "dev.idroid.panel.PanelView":
+                extra = " extends View" if qualified == "dev.vab.andrios.PanelView" else ""
+                if qualified == "dev.vab.andrios.PanelView":
                     decl = f"package {package}; import android.view.View; public class {name}{extra} {{ public {name}() {{ super(null); }} {body}}}\n"
                 elif qualified == "android.view.ViewParent":
                     decl = f"package {package}; public interface {name} {{{body}}}\n"
-                elif qualified == "dev.idroid.panel.WatchActivity":
+                elif qualified == "dev.vab.andrios.WatchActivity":
                     decl = f"package {package}; public class {name} extends android.content.Context {{{body}}}\n"
                 elif qualified == "android.graphics.LinearGradient" or qualified == "android.graphics.RadialGradient":
                     decl = f"package {package}; public class {name} extends Shader {{{body}}}\n"
@@ -385,4 +385,4 @@ class WatchCaseCrownTest(unittest.TestCase):
                  *folder.glob("*.java"), PANEL / "WatchCase.java"],
                 check=True,
             )
-            subprocess.run(["java", "-cp", tmp, "dev.idroid.panel.WatchCaseReplay"], check=True, timeout=15)
+            subprocess.run(["java", "-cp", tmp, "dev.vab.andrios.WatchCaseReplay"], check=True, timeout=15)

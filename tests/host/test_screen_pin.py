@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = (ROOT / "app/src/dev/idroid/panel/MainActivity.java").read_text()
+SOURCE = (ROOT / "app/src/dev/vab/andrios/MainActivity.java").read_text()
 
 
 def method(signature: str) -> str:

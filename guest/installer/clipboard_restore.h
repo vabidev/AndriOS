@@ -6,7 +6,7 @@
 #include <string.h>
 
 // Tracks the iOS screen displaced when Android opens the clipboard helper
-// (iDroid Assistant or legacy iDroid Clip) for a text transfer, so the prior
+// (AndriOS Assistant or legacy AndriOS Clip) for a text transfer, so the prior
 // app or Home Screen can be restored once the transfer finishes without
 // overriding manual navigation.
 enum ClipboardRestoreAction {

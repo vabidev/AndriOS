@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 
-PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/idroid/panel"
+PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/vab/andrios"
 
 # Only platform types and the unused Wi-Fi notification are substituted. Compile
 # the whole production NetworkLink; invoke its publisher without a network service.
@@ -86,14 +86,14 @@ STUBS = {
         public static int w(String tag, String message) { return 0; }
         public static int w(String tag, String message, Throwable cause) { return 0; }
     """,
-    "dev.idroid.panel.WifiLink": """
+    "dev.vab.andrios.WifiLink": """
         static void refresh() { throw new AssertionError("unexpected Wi-Fi notification"); }
     """,
 }
 
 # This driver also runs on Android with the real platform classes. Only its
 # locally constructed LinkProperties are used; no network state is queried.
-DRIVER = r"""package dev.idroid.panel;
+DRIVER = r"""package dev.vab.andrios;
 
 import android.net.ConnectivityManager;
 import android.net.LinkProperties;
@@ -330,7 +330,7 @@ class NetworkDnsTest(unittest.TestCase):
 
     def replay(self, scenario, policy="plain"):
         with tempfile.TemporaryDirectory() as home:
-            result = subprocess.run(["java", "-cp", self.classes, "dev.idroid.panel.NetworkDnsReplay",
+            result = subprocess.run(["java", "-cp", self.classes, "dev.vab.andrios.NetworkDnsReplay",
                                      home, scenario, policy], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
@@ -474,13 +474,13 @@ VPN_TRANSITION_STUBS = {
         public void setUsePrivateDns(boolean value) { active = value; }
         public boolean isPrivateDnsActive() { return active; }
     """,
-    "dev.idroid.panel.WifiLink": """
+    "dev.vab.andrios.WifiLink": """
         static int refreshes;
         static void refresh() { refreshes++; }
     """,
 }
 
-VPN_TRANSITION_DRIVER = r"""package dev.idroid.panel;
+VPN_TRANSITION_DRIVER = r"""package dev.vab.andrios;
 
 import android.net.ConnectivityManager;
 import android.net.IpPrefix;
@@ -614,7 +614,7 @@ class NetworkVpnTransitionTest(unittest.TestCase):
                 VPN_TRANSITION_DRIVER, encoding="utf-8")
             subprocess.run(["javac", "--release", "8", "-Xlint:all", "-Xlint:-options", "-d", classes,
                             *classes.glob("*.java"), PANEL / "NetworkLink.java"], check=True)
-            result = subprocess.run(["java", "-cp", classes, "dev.idroid.panel.NetworkVpnTransitionReplay",
+            result = subprocess.run(["java", "-cp", classes, "dev.vab.andrios.NetworkVpnTransitionReplay",
                                      home], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 

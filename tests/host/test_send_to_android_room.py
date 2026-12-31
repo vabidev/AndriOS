@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-PANEL = ROOT / "app/src/dev/idroid/panel"
+PANEL = ROOT / "app/src/dev/vab/andrios"
 REAL = ["SendToAndroid", "SendToAndroidState", "IpaSpace", "IpaPayload"]
 
 STUBS = {
@@ -164,7 +164,7 @@ STUBS = {
             public static MimeTypeMap getSingleton() { return new MimeTypeMap(); }
             public String getMimeTypeFromExtension(String e) { return null; }
         }""",
-    "dev/idroid/panel/Stubs.java": """package dev.idroid.panel;
+    "dev/vab/andrios/Stubs.java": """package dev.vab.andrios;
         import android.content.Context;
         import java.io.File;
         class R {
@@ -181,7 +181,7 @@ STUBS = {
             static boolean writing(File f) { return false; }
             static boolean placeholder(File f) { return false; }
         }""",
-    "dev/idroid/panel/Driver.java": """package dev.idroid.panel;
+    "dev/vab/andrios/Driver.java": """package dev.vab.andrios;
         import android.app.*;
         import android.content.*;
         import android.os.FileObserver;
@@ -310,7 +310,7 @@ class SendToAndroidRoomTest(unittest.TestCase):
 
     def drive(self, which):
         run = subprocess.run(["java", f"-Djava.io.tmpdir={self.tmp.name}", "-cp", str(self.out),
-                              "dev.idroid.panel.Driver", which], capture_output=True, text=True, timeout=60)
+                              "dev.vab.andrios.Driver", which], capture_output=True, text=True, timeout=60)
         self.assertEqual("done\n", run.stdout, run.stderr)
 
     def test_safari_download(self):

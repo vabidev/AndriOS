@@ -245,7 +245,7 @@ benchmarking, and [docs/gpu/README.md](gpu/README.md) for driver workaround deep
 
 ## The Android app (`app/`)
 
-`app/` (package `dev.idroid.panel`, Java and Kotlin + JNI, built with Gradle by
+`app/` (package `dev.vab.andrios`, Java and Kotlin + JNI, built with Gradle by
 `scripts/build-apk.sh`):
 
 - **The app's own screens (`ui/`, `ScreenActivity.kt`).** The setup guide (`SetupActivity.kt`) and
@@ -997,7 +997,7 @@ and malformed names. A standalone guest does not run the system daemons.
 | `guest/panel/` | Core Motion plugin that publishes Android sensor samples to iOS (`idroid-sensors.dylib`), and what SpringBoard draws on a screen that no iPhone has: the status bar and Dynamic Island in line with the camera hole, the Home Screen's layout, icon editing, and the icon and widget views it keeps while its pages move (`idroid-status-bar.dylib`) (`scripts/build-installer.sh`) |
 | `guest/share/` | IPA share sheet, Install app, and read-only Android folder in Files (`scripts/build-installer.sh`) |
 | `gpu/` | hardware rendering: `gpu-host`, patches to `reims-vgpu` and `metal2vulkan`, Metal bundle compat stubs, device records, tests & perf scripts ([gpu/README.md](../gpu/README.md)) |
-| `app/` | the Android app (`dev.idroid.panel`, Java and Kotlin + JNI) |
+| `app/` | the Android app (`dev.vab.andrios`, Java and Kotlin + JNI) |
 | `scripts/` | build, run, boot, demo, test, and symbolication scripts; `device.sh` defines `IDROID_TARGET` (`shell`, `app` or `local`) |
 | `tests/guest/` | self-checking test programs that run as iOS processes (built with the iOS SDK, `arm64e`) |
 | `tests/host/` | tests of `ikernel`'s own parts, run on the device |

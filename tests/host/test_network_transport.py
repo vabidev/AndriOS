@@ -95,7 +95,7 @@ STUBS.update({
             return Integer.parseInt(name);
         }
     """,
-    "dev.idroid.panel.WifiLink": "static int updates; static void refresh() { ++updates; }",
+    "dev.vab.andrios.WifiLink": "static int updates; static void refresh() { ++updates; }",
 })
 STUBS["android.net.LinkProperties"] = STUBS["android.net.LinkProperties"].replace(
     "public java.util.List<LinkAddress> getLinkAddresses() { return java.util.Collections.emptyList(); }",
@@ -108,7 +108,7 @@ STUBS["android.net.LinkProperties"] = STUBS["android.net.LinkProperties"].replac
 STUBS["android.net.LinkProperties"] = STUBS["android.net.LinkProperties"].replace(
     "public String getInterfaceName() { return null; }", "public String getInterfaceName() { return iface; }")
 
-DRIVER = r"""package dev.idroid.panel;
+DRIVER = r"""package dev.vab.andrios;
 import android.content.Context;
 import android.net.*;
 import java.nio.*;
@@ -419,5 +419,5 @@ class NetworkTransportTest(unittest.TestCase):
             (folder/'TransportReplay.java').write_text(DRIVER)
             subprocess.run(['javac','--release','8','-d',str(folder),*map(str,folder.glob('*.java')),
                             str(PANEL/'NetworkLink.java')],check=True)
-            subprocess.run(['java','-cp',str(folder),'dev.idroid.panel.TransportReplay',str(folder)],check=True)
+            subprocess.run(['java','-cp',str(folder),'dev.vab.andrios.TransportReplay',str(folder)],check=True)
 """No real network service, application permissions or physical route is exercised."""

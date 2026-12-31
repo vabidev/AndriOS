@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 
-PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/idroid/panel"
+PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/vab/andrios"
 
 STUBS = {
     "android.R": """
@@ -31,7 +31,7 @@ STUBS = {
         public Context getApplicationContext() { return this; }
         public String getString(int id) { return ""; }
         public String getString(int id, Object... args) { return ""; }
-        public String getPackageName() { return "dev.idroid.panel"; }
+        public String getPackageName() { return "dev.vab.andrios"; }
         public android.content.pm.PackageManager getPackageManager() { return new android.content.pm.PackageManager(); }
         public SharedPreferences getSharedPreferences(String name, int mode) { return null; }
         public void startActivity(Intent intent) {}
@@ -151,7 +151,7 @@ EXTRA_PANEL = {
 }
 
 HARNESS = """
-package dev.idroid.panel;
+package dev.vab.andrios;
 
 import android.content.Context;
 import java.io.BufferedReader;
@@ -331,11 +331,11 @@ class UpdateCheckEtagHostTest(unittest.TestCase):
             sp.write_text(SHARED_PREFS)
             sources.append(str(sp))
 
-            panel_dir = root / "dev/idroid/panel"
+            panel_dir = root / "dev/vab/andrios"
             panel_dir.mkdir(parents=True, exist_ok=True)
             for cls, body in EXTRA_PANEL.items():
                 p = panel_dir / f"{cls}.java"
-                p.write_text(f"package dev.idroid.panel;\nclass {cls} {{\n{body}\n}}\n")
+                p.write_text(f"package dev.vab.andrios;\nclass {cls} {{\n{body}\n}}\n")
                 sources.append(str(p))
 
             harness = panel_dir / "UpdateCheckEtagTest.java"
@@ -351,7 +351,7 @@ class UpdateCheckEtagHostTest(unittest.TestCase):
                 check=True,
             )
             res = subprocess.run(
-                ["java", "-cp", str(out), "dev.idroid.panel.UpdateCheckEtagTest"],
+                ["java", "-cp", str(out), "dev.vab.andrios.UpdateCheckEtagTest"],
                 check=True,
                 capture_output=True,
                 text=True,

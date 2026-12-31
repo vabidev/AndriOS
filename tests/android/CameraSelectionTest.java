@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-package dev.idroid.panel;
+package dev.vab.andrios;
 
-import dev.idroid.panel.CameraSelection.Request;
-import dev.idroid.panel.CameraSelection.Lens;
+import dev.vab.andrios.CameraSelection.Request;
+import dev.vab.andrios.CameraSelection.Lens;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;

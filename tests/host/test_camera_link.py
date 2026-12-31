@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 
-PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/idroid/panel"
+PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/vab/andrios"
 
 PURE_SOURCES = [
     "CameraFlash.java",
@@ -55,7 +55,7 @@ STUBS = {
         public static Toast makeText(android.content.Context c, int id, int d) { return new Toast(); }
         public void show() {}
     """,
-    "dev.idroid.panel.R": """
+    "dev.vab.andrios.R": """
         public static class string {
             public static final int camera_permission_off = 1;
         }
@@ -621,15 +621,15 @@ STUBS = {
         public JSONObject put(String k, double v) throws JSONException { return this; }
         public JSONObject put(String k, boolean v) throws JSONException { return this; }
     """,
-    "dev.idroid.panel.Device": """
+    "dev.vab.andrios.Device": """
         static final Device PHONE = new Device();
         static Device current(android.content.Context c) { return PHONE; }
     """,
-    "dev.idroid.panel.Kernel": """
+    "dev.vab.andrios.Kernel": """
         static java.io.File homeDir;
         static java.io.File home(android.content.Context c) { return homeDir; }
     """,
-    "dev.idroid.panel.TorchLink": """
+    "dev.vab.andrios.TorchLink": """
         interface CameraTorch { void set(boolean on); }
         static TorchLinkState state;
         static CameraTorch owner;
@@ -667,12 +667,12 @@ STUBS = {
             return (state.encodeStatus()[4] & TorchLinkState.FLAG_ON) != 0;
         }
     """,
-    "dev.idroid.panel.VideoEncoderLink": """
+    "dev.vab.andrios.VideoEncoderLink": """
         static final int MODE_CAMERA_AVC = 8, MODE_SCREEN_HEVC = 9, MODE_CARPLAY_AVC = 11;
         static int rate;
         static void serve(android.net.LocalSocket s, int mode, int fps) { rate = fps; }
     """,
-    "dev.idroid.panel.CameraJpeg": """
+    "dev.vab.andrios.CameraJpeg": """
         static byte[] decodeToNv12Frame(byte[] jpeg, int w, int h, int rot, long ts) {
             byte[] frame = new byte[9 + w * h * 3 / 2];
             frame[0] = 1;
@@ -681,7 +681,7 @@ STUBS = {
     """,
 }
 
-DRIVER = """package dev.idroid.panel;
+DRIVER = """package dev.vab.andrios;
 
 import android.app.Activity;
 import android.hardware.camera2.*;
@@ -1538,7 +1538,7 @@ class CameraLinkLifecycleTest(unittest.TestCase):
             home.mkdir()
             for fqcn, body in STUBS.items():
                 write_stub(src, fqcn, body)
-            driver = src / "dev/idroid/panel/CameraLinkLifecycleTest.java"
+            driver = src / "dev/vab/andrios/CameraLinkLifecycleTest.java"
             driver.parent.mkdir(parents=True, exist_ok=True)
             driver.write_text(DRIVER, encoding="utf-8")
             java_files = [str(p) for p in src.rglob("*.java")]
@@ -1550,7 +1550,7 @@ class CameraLinkLifecycleTest(unittest.TestCase):
             )
             self.assertEqual(comp.returncode, 0, comp.stdout + comp.stderr)
             run = subprocess.run(
-                ["java", "-cp", str(out), "dev.idroid.panel.CameraLinkLifecycleTest", str(home)],
+                ["java", "-cp", str(out), "dev.vab.andrios.CameraLinkLifecycleTest", str(home)],
                 capture_output=True,
                 text=True,
                 timeout=15,

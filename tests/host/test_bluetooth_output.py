@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 
-PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/idroid/panel"
+PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/vab/andrios"
 
 STUBS = {
     "android.bluetooth.BluetoothAdapter": """
@@ -161,7 +161,7 @@ STUBS = {
         public short events;
         public short revents;
     """,
-    "dev.idroid.panel.BluetoothCarPlay": """
+    "dev.vab.andrios.BluetoothCarPlay": """
         static final class Session {
             boolean joining() { return false; }
             void attachOwner() {}
@@ -172,11 +172,11 @@ STUBS = {
             void close() {}
         }
     """,
-    "dev.idroid.panel.BluetoothLink": """
+    "dev.vab.andrios.BluetoothLink": """
         static android.bluetooth.BluetoothAdapter adapter(android.content.Context c) { return null; }
         static boolean permitted(android.content.Context c) { return false; }
     """,
-    "dev.idroid.panel.BluetoothSink": """
+    "dev.vab.andrios.BluetoothSink": """
         static final int MTU = 1000;
         interface Output {
             void send(byte[] pdu) throws java.io.IOException;
@@ -190,16 +190,16 @@ STUBS = {
         void receive(byte[] pdu) {}
         void close() {}
     """,
-    "dev.idroid.panel.CarPlay": """
+    "dev.vab.andrios.CarPlay": """
         static boolean enabled(android.content.Context c) { return false; }
     """,
-    "dev.idroid.panel.Kernel": """
+    "dev.vab.andrios.Kernel": """
         static int generation() { return 1; }
         static boolean carPlayBluetooth() { return false; }
     """,
 }
 
-DRIVER = """package dev.idroid.panel;
+DRIVER = """package dev.vab.andrios;
 
 import android.bluetooth.BluetoothDevice;
 import android.content.Context;
@@ -396,7 +396,7 @@ class BluetoothOutputReleaseTest(unittest.TestCase):
             out.mkdir()
             for fqcn, body in STUBS.items():
                 write_stub(src, fqcn, body)
-            driver = src / "dev/idroid/panel/BluetoothOutputReleaseTest.java"
+            driver = src / "dev/vab/andrios/BluetoothOutputReleaseTest.java"
             driver.parent.mkdir(parents=True, exist_ok=True)
             driver.write_text(DRIVER, encoding="utf-8")
             java_files = [str(p) for p in src.rglob("*.java")]
@@ -419,7 +419,7 @@ class BluetoothOutputReleaseTest(unittest.TestCase):
             )
             self.assertEqual(comp.returncode, 0, comp.stdout + comp.stderr)
             run = subprocess.run(
-                ["java", "-cp", str(out), "dev.idroid.panel.BluetoothOutputReleaseTest"],
+                ["java", "-cp", str(out), "dev.vab.andrios.BluetoothOutputReleaseTest"],
                 capture_output=True,
                 text=True,
                 timeout=15,

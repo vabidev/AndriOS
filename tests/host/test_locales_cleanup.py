@@ -8,8 +8,8 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-LOCALES = ROOT / "app/src/dev/idroid/panel/Locales.java"
-BOOT_WAIT = ROOT / "app/src/dev/idroid/panel/BootWait.java"
+LOCALES = ROOT / "app/src/dev/vab/andrios/Locales.java"
+BOOT_WAIT = ROOT / "app/src/dev/vab/andrios/BootWait.java"
 
 STUBS = {
     "android/app/UiModeManager.java": """
@@ -131,16 +131,16 @@ public class JSONObject {
     public String optString(String k, String def) { return def; }
 }
 """,
-    "dev/idroid/panel/AppLanguage.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/AppLanguage.java": """
+package dev.vab.andrios;
 import android.content.Context;
 import android.os.LocaleList;
 final class AppLanguage {
     static LocaleList guestLocales(Context c) { return new LocaleList(); }
 }
 """,
-    "dev/idroid/panel/Pin.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/Pin.java": """
+package dev.vab.andrios;
 import java.util.List;
 final class Pin {
     static List<String> wrap(List<String> cmd) { return cmd; }
@@ -149,7 +149,7 @@ final class Pin {
 }
 
 TEST_MAIN = r"""
-package dev.idroid.panel;
+package dev.vab.andrios;
 
 import android.util.Log;
 import java.io.ByteArrayInputStream;
@@ -360,12 +360,12 @@ class LocalesCleanupTest(unittest.TestCase):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_text(content, encoding="utf-8")
 
-            test_src = src_dir / "dev/idroid/panel/LocalesCleanupProbe.java"
+            test_src = src_dir / "dev/vab/andrios/LocalesCleanupProbe.java"
             test_src.parent.mkdir(parents=True, exist_ok=True)
             test_src.write_text(TEST_MAIN, encoding="utf-8")
 
-            shutil.copy2(LOCALES, src_dir / "dev/idroid/panel/Locales.java")
-            shutil.copy2(BOOT_WAIT, src_dir / "dev/idroid/panel/BootWait.java")
+            shutil.copy2(LOCALES, src_dir / "dev/vab/andrios/Locales.java")
+            shutil.copy2(BOOT_WAIT, src_dir / "dev/vab/andrios/BootWait.java")
 
             java_files = sorted(str(p) for p in src_dir.rglob("*.java"))
             compile_res = subprocess.run(
@@ -376,7 +376,7 @@ class LocalesCleanupTest(unittest.TestCase):
             self.assertEqual(compile_res.returncode, 0, compile_res.stderr + compile_res.stdout)
 
             run_res = subprocess.run(
-                [java, "-cp", str(cls_dir), "dev.idroid.panel.LocalesCleanupProbe", str(work_dir)],
+                [java, "-cp", str(cls_dir), "dev.vab.andrios.LocalesCleanupProbe", str(work_dir)],
                 text=True,
                 capture_output=True,
                 timeout=30,

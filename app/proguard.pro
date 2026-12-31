@@ -2,7 +2,7 @@
 
 # Only libraries are shrunk. The app's own Java stays whole: classes are started by name from
 # app_process and the manifest, and tests and logs name them.
--keep class dev.idroid.panel.* { *; }
+-keep class dev.vab.andrios.* { *; }
 -keep class rikka.** { *; }
 -keep class moe.shizuku.** { *; }
 -keep class org.lsposed.hiddenapibypass.** { *; }

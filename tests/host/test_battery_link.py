@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-PANEL = ROOT / "app/src/dev/idroid/panel"
+PANEL = ROOT / "app/src/dev/vab/andrios"
 
 STUBS = {
     "android.content.Context": """
@@ -123,7 +123,7 @@ STUBS = {
     "android.util.Log": """
         public static int w(String tag, String msg, Throwable t) { return 0; }
     """,
-    "dev.idroid.panel.Device": """
+    "dev.vab.andrios.Device": """
         PHONE(true), WATCH(false), MAC(false);
         static volatile Device active = PHONE;
         private final boolean isIos;
@@ -132,11 +132,11 @@ STUBS = {
         static Device current(android.content.Context c) { return active; }
         java.io.File home(android.content.Context c) { return c.getFilesDir(); }
     """,
-    "dev.idroid.panel.LocationLink": "static final int MAGIC = 0x434c4449;",
-    "dev.idroid.panel.BootWait": "static long retryDelayMs(int attempt, long base) { return 50; }",
+    "dev.vab.andrios.LocationLink": "static final int MAGIC = 0x434c4449;",
+    "dev.vab.andrios.BootWait": "static long retryDelayMs(int attempt, long base) { return 50; }",
 }
 
-DRIVER = """package dev.idroid.panel;
+DRIVER = """package dev.vab.andrios;
 import android.content.Context;
 import android.content.Intent;
 import android.net.LocalSocket;
@@ -285,7 +285,7 @@ class BatteryLinkTest(unittest.TestCase):
                 check=True,
             )
             subprocess.run(
-                ["java", "-cp", tmp, "dev.idroid.panel.BatteryLinkReplay"],
+                ["java", "-cp", tmp, "dev.vab.andrios.BatteryLinkReplay"],
                 check=True,
                 timeout=15,
             )

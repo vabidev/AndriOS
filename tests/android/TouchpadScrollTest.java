@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-package dev.idroid.panel;
+package dev.vab.andrios;
 
 public final class TouchpadScrollTest {
     private static void checkNear(float actual, float expected, String msg) {

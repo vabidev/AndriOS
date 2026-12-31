@@ -22,13 +22,13 @@ val version = Properties().apply {
 layout.buildDirectory = rootDir.resolve("build/gradle/app")
 
 android {
-    namespace = "dev.idroid.panel"
+    namespace = "dev.vab.andrios"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
 
     defaultConfig {
-        applicationId = "dev.idroid.panel"
+        applicationId = "dev.vab.andrios"
         minSdk = 26
         targetSdk = 37
         versionName = version.getProperty("name", "0.0-unknown")

@@ -7,11 +7,11 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-BOOT_WAIT = ROOT / "app/src/dev/idroid/panel/BootWait.java"
-GPU = ROOT / "app/src/dev/idroid/panel/Gpu.java"
+BOOT_WAIT = ROOT / "app/src/dev/vab/andrios/BootWait.java"
+GPU = ROOT / "app/src/dev/vab/andrios/Gpu.java"
 
 HARNESS = """
-package dev.idroid.panel;
+package dev.vab.andrios;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -155,7 +155,7 @@ class GpuConverterCleanupTest(unittest.TestCase):
             src = Path(tmp) / "src"
             classes = Path(tmp) / "classes"
             classes.mkdir()
-            harness = src / "dev/idroid/panel/GpuConverterCleanupHarness.java"
+            harness = src / "dev/vab/andrios/GpuConverterCleanupHarness.java"
             harness.parent.mkdir(parents=True, exist_ok=True)
             harness.write_text(HARNESS, encoding="utf-8")
             compile_res = subprocess.run(
@@ -165,7 +165,7 @@ class GpuConverterCleanupTest(unittest.TestCase):
             )
             self.assertEqual(compile_res.returncode, 0, compile_res.stderr)
             run_res = subprocess.run(
-                [java, "-cp", str(classes), "dev.idroid.panel.GpuConverterCleanupHarness"],
+                [java, "-cp", str(classes), "dev.vab.andrios.GpuConverterCleanupHarness"],
                 capture_output=True, text=True,
             )
             self.assertEqual(run_res.returncode, 0, run_res.stderr + run_res.stdout)

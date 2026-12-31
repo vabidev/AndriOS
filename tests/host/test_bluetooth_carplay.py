@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 
-PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/idroid/panel"
+PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/vab/andrios"
 
 STUBS = {
     "android.Manifest": """
@@ -222,22 +222,22 @@ STUBS = {
         public static long nowMs = 1_000L;
         public static long elapsedRealtime() { return nowMs; }
     """,
-    "dev.idroid.panel.Kernel": """
+    "dev.vab.andrios.Kernel": """
         static int gen = 1;
         static boolean cpBt = true;
         static int generation() { return gen; }
         static boolean carPlayBluetooth() { return cpBt; }
     """,
-    "dev.idroid.panel.BluetoothLink": """
+    "dev.vab.andrios.BluetoothLink": """
         static android.bluetooth.BluetoothAdapter adapter = new android.bluetooth.BluetoothAdapter();
         static boolean permitted = true;
         static android.bluetooth.BluetoothAdapter adapter(android.content.Context c) { return adapter; }
         static boolean permitted(android.content.Context c) { return permitted; }
     """,
-    "dev.idroid.panel.BluetoothInquiry": """
+    "dev.vab.andrios.BluetoothInquiry": """
         static int deviceClass(android.bluetooth.BluetoothClass c) { return 0; }
     """,
-    "dev.idroid.panel.BluetoothDiscovery": """
+    "dev.vab.andrios.BluetoothDiscovery": """
         static final class BondWindow { static final int VISIBLE_SECONDS = 120; }
         static final class AudioPeers<T> {}
         static final class Incoming<T> {
@@ -249,7 +249,7 @@ STUBS = {
         }
         static byte[] accessory(byte[] mac, int cls, int rssi, String name) { return new byte[10]; }
     """,
-    "dev.idroid.panel.CarPlay": """
+    "dev.vab.andrios.CarPlay": """
         static volatile Object activeRoute;
         static volatile int pendingSession;
         static volatile boolean requestApproved;
@@ -288,7 +288,7 @@ STUBS = {
             };
         }
     """,
-    "dev.idroid.panel.BluetoothHandoff": """
+    "dev.vab.andrios.BluetoothHandoff": """
         interface Target {
             void handoff(String s, String p, String h, int port);
             default boolean joining() { return false; }
@@ -306,7 +306,7 @@ STUBS = {
     """,
 }
 
-DRIVER = """package dev.idroid.panel;
+DRIVER = """package dev.vab.andrios;
 
 import android.app.Activity;
 import android.bluetooth.BluetoothDevice;
@@ -992,4 +992,4 @@ class BluetoothCarPlayTest(unittest.TestCase):
             ]
             subprocess.run(["javac", "--release", "8", "-Xlint:-options", "-d", tmp,
                             *folder.glob("*.java"), *sources], check=True)
-            subprocess.run(["java", "-cp", tmp, "dev.idroid.panel.BluetoothCarPlaySessionTest"], check=True, timeout=15)
+            subprocess.run(["java", "-cp", tmp, "dev.vab.andrios.BluetoothCarPlaySessionTest"], check=True, timeout=15)

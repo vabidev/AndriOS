@@ -7,8 +7,8 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-MOTION_LINK = ROOT / "app/src/dev/idroid/panel/MotionLink.java"
-MOTION_AXES = ROOT / "app/src/dev/idroid/panel/MotionAxes.java"
+MOTION_LINK = ROOT / "app/src/dev/vab/andrios/MotionLink.java"
+MOTION_AXES = ROOT / "app/src/dev/vab/andrios/MotionAxes.java"
 
 STUBS = {
     "android/content/Context.java": """
@@ -170,8 +170,8 @@ public class Display {
     public int getRotation() { return 0; }
 }
 """,
-    "dev/idroid/panel/MotionSensors.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/MotionSensors.java": """
+package dev.vab.andrios;
 import android.content.Context;
 import android.view.Display;
 final class MotionSensors {
@@ -182,7 +182,7 @@ final class MotionSensors {
 }
 
 HARNESS = """
-package dev.idroid.panel;
+package dev.vab.andrios;
 
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
@@ -300,7 +300,7 @@ class MotionLinkResetTest(unittest.TestCase):
                 path = src / rel
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(content, encoding="utf-8")
-            harness = src / "dev/idroid/panel/MotionLinkResetHarness.java"
+            harness = src / "dev/vab/andrios/MotionLinkResetHarness.java"
             harness.parent.mkdir(parents=True, exist_ok=True)
             harness.write_text(HARNESS, encoding="utf-8")
             sources = [str(p) for p in src.rglob("*.java")] + [str(MOTION_AXES), str(MOTION_LINK)]
@@ -311,7 +311,7 @@ class MotionLinkResetTest(unittest.TestCase):
             )
             self.assertEqual(compile_res.returncode, 0, compile_res.stderr)
             run_res = subprocess.run(
-                [java, "-cp", str(classes), "dev.idroid.panel.MotionLinkResetHarness"],
+                [java, "-cp", str(classes), "dev.vab.andrios.MotionLinkResetHarness"],
                 capture_output=True, text=True,
             )
             self.assertEqual(run_res.returncode, 0, run_res.stderr + run_res.stdout)

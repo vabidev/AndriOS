@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import unittest
 
-PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/idroid/panel"
+PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/vab/andrios"
 
 STUBS = {
     "android.content.Context": """
@@ -43,13 +43,13 @@ STUBS = {
         public static int w(String t, String m, Throwable e) { return 0; }
         public static int e(String t, String m, Throwable e) { return 0; }
     """,
-    "dev.idroid.panel.Kernel": """
+    "dev.vab.andrios.Kernel": """
         static java.io.File home;
         static java.io.File home(android.content.Context c) { return home; }
     """,
-    "dev.idroid.panel.Setup": "static long freeStorage(android.content.Context c) { return 1L << 40; }",
-    "dev.idroid.panel.FirmwareConnectionChooser": "static int count = 2; static int get(android.content.Context c) { return count; }",
-    "dev.idroid.panel.Device": """
+    "dev.vab.andrios.Setup": "static long freeStorage(android.content.Context c) { return 1L << 40; }",
+    "dev.vab.andrios.FirmwareConnectionChooser": "static int count = 2; static int get(android.content.Context c) { return count; }",
+    "dev.vab.andrios.Device": """
         static final int SIZE = 48 << 20;
         static final Device ONE = new Device();
         String ipswUrl;
@@ -63,7 +63,7 @@ STUBS = {
 }
 
 DRIVER = r"""// SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.vab.andrios;
 
 import android.content.Context;
 import android.net.NetworkCapabilities;
@@ -238,13 +238,13 @@ class FirmwareMeteredTest(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(f"package {package}; public class {simple} {{ {body} }}", encoding="utf-8")
                 files.append(path)
-            driver = root / "src/dev/idroid/panel/Driver.java"
+            driver = root / "src/dev/vab/andrios/Driver.java"
             driver.write_text(DRIVER, encoding="utf-8")
             files.append(driver)
             (root / "classes").mkdir()
             subprocess.run(["javac", "-nowarn", "-encoding", "UTF-8", "-d", str(root / "classes")]
                            + [str(f) for f in files], check=True)
-            done = subprocess.run(["java", f"-Dwork={root}", "-cp", str(root / "classes"), "dev.idroid.panel.Driver"],
+            done = subprocess.run(["java", f"-Dwork={root}", "-cp", str(root / "classes"), "dev.vab.andrios.Driver"],
                                   capture_output=True, text=True, timeout=180)
             self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
             self.assertIn("done", done.stdout)

@@ -58,7 +58,7 @@ the user chooses PanVK over a working vendor driver.
    a dedicated FIFO worker thread so the window's render thread never blocks on GPU completion.
    To force the `AImageReader` fallback, put `--env` and `IDROID_PRESENT_RING=0` in
    `files/gpu-host.args`, a line each (`1` forces the ring).
-4. **Runtime tuning (`app/src/dev/idroid/panel/Gpu.java`):**
+4. **Runtime tuning (`app/src/dev/vab/andrios/Gpu.java`):**
    - Caps Auto refresh rate at 60 Hz on `M2V_SMALL_FLOOR=1` GPUs (e.g. 2-core Mali-G57) and
      low-RAM devices (<= 6.5 GiB usable RAM) so high-refresh panels do not saturate GPU
      bandwidth or swap; full-floor PanVK GPUs with > 6.5 GiB RAM keep native high refresh

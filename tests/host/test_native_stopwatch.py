@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 
-PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/idroid/panel"
+PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/vab/andrios"
 
 STUBS = {
     "android.content.Context": "",
@@ -15,7 +15,7 @@ STUBS = {
         public static int d(String tag, String msg, Throwable t) { return 0; }
         public static int i(String tag, String msg) { return 0; }
     """,
-    "dev.idroid.panel.Device": """
+    "dev.vab.andrios.Device": """
         public enum Device {
             PHONE, WATCH;
             static java.io.File phoneHome, watchHome;
@@ -24,21 +24,21 @@ STUBS = {
             }
         }
     """,
-    "dev.idroid.panel.NativeCountdown": """
+    "dev.vab.andrios.NativeCountdown": """
         implements Runnable
         NativeCountdown(android.content.Context c) {}
         public volatile int stopCount;
         public void run() {}
         void stop() { ++stopCount; }
     """,
-    "dev.idroid.panel.NativeAlarms": """
+    "dev.vab.andrios.NativeAlarms": """
         implements Runnable
         NativeAlarms(android.content.Context c) {}
         public volatile int stopCount;
         public void run() {}
         void stop() { ++stopCount; }
     """,
-    "dev.idroid.panel.HostSocket": """
+    "dev.vab.andrios.HostSocket": """
         implements java.io.Closeable
         public static volatile Runnable onSecondConnect;
         public static volatile Runnable onSecondSetSoTimeout;
@@ -121,7 +121,7 @@ STUBS = {
     """,
 }
 
-DRIVER = """package dev.idroid.panel;
+DRIVER = """package dev.vab.andrios;
 
 import android.content.Context;
 import java.io.File;
@@ -313,7 +313,7 @@ class NativeStopwatchStopTest(unittest.TestCase):
             home.mkdir()
             for fqcn, body in STUBS.items():
                 write_stub(src, fqcn, body)
-            driver = src / "dev/idroid/panel/NativeStopwatchStopTest.java"
+            driver = src / "dev/vab/andrios/NativeStopwatchStopTest.java"
             driver.parent.mkdir(parents=True, exist_ok=True)
             driver.write_text(DRIVER, encoding="utf-8")
             java_files = [str(p) for p in src.rglob("*.java")]
@@ -337,7 +337,7 @@ class NativeStopwatchStopTest(unittest.TestCase):
             )
             self.assertEqual(comp.returncode, 0, comp.stdout + comp.stderr)
             run = subprocess.run(
-                ["java", "-cp", str(out), "dev.idroid.panel.NativeStopwatchStopTest", str(home)],
+                ["java", "-cp", str(out), "dev.vab.andrios.NativeStopwatchStopTest", str(home)],
                 capture_output=True,
                 text=True,
                 timeout=15,

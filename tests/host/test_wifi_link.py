@@ -11,9 +11,9 @@ from test_network_dns import PANEL, STUBS as NETWORK_STUBS
 
 
 STUBS = dict(NETWORK_STUBS)
-del STUBS["dev.idroid.panel.WifiLink"]
+del STUBS["dev.vab.andrios.WifiLink"]
 STUBS.update({
-    "dev.idroid.panel.CarPlay": """
+    "dev.vab.andrios.CarPlay": """
         static class Link {
             final android.net.Network network = new android.net.Network();
             String ssid;
@@ -92,7 +92,7 @@ STUBS.update({
         public final android.net.wifi.WifiManager wm = new android.net.wifi.WifiManager();
         public BroadcastReceiver receiver;
         public Context getApplicationContext() { return this; }
-        public String getPackageName() { return "dev.idroid.panel"; }
+        public String getPackageName() { return "dev.vab.andrios"; }
         public android.content.ContentResolver getContentResolver() { return resolver; }
         public <T> T getSystemService(Class<T> type) {
             if (type.isInstance(location)) return type.cast(location);
@@ -261,13 +261,13 @@ STUBS.update({
         }
     """,
     "android.os.Process": "public static int myUid() { return 42; }",
-    "dev.idroid.panel.Kernel": "static java.io.File home(android.content.Context c) { return new java.io.File(\".\"); }",
-    "dev.idroid.panel.Device": """
+    "dev.vab.andrios.Kernel": "static java.io.File home(android.content.Context c) { return new java.io.File(\".\"); }",
+    "dev.vab.andrios.Device": """
         static boolean isIos;
         static Device current(android.content.Context c) { return new Device(); }
         boolean ios() { return isIos; }
     """,
-    "dev.idroid.panel.HostPrivilege": """
+    "dev.vab.andrios.HostPrivilege": """
         static boolean available;
         static java.util.List<android.net.wifi.ScanResult> privilegedScans;
         static void onWifiLinkStarted(android.content.Context c) {}
@@ -279,7 +279,7 @@ STUBS.update({
     """,
 })
 
-DRIVER = r"""package dev.idroid.panel;
+DRIVER = r"""package dev.vab.andrios;
 import android.content.*;
 import android.net.*;
 import android.net.wifi.WifiInfo;
@@ -744,7 +744,7 @@ class WifiLinkTest(unittest.TestCase):
         sources = [PANEL / name for name in ("WifiLink.java", "WifiScanGate.java", "LocalSocketInput.java", "BootWait.java")]
         subprocess.run(["javac", "--release", "8", "-Xlint:-options", "-d", tmp.name,
                         *folder.glob("*.java"), *sources], check=True)
-        cls.replay = ["java", "-cp", tmp.name, "dev.idroid.panel.WifiReplay"]
+        cls.replay = ["java", "-cp", tmp.name, "dev.vab.andrios.WifiReplay"]
 
     def test_session_callbacks(self):
         subprocess.run(self.replay, check=True, timeout=20)
@@ -776,7 +776,7 @@ class WifiLinkTest(unittest.TestCase):
             subprocess.run(["javac", "--release", "8", "-Xlint:-options", "-d", str(runtime_stub),
                             str(runtime_stub / "LocationManager.java")], check=True)
             classpath = os.pathsep.join((str(runtime_stub), tmp))
-            subprocess.run(["java", "-cp", classpath, "dev.idroid.panel.WifiReplay", "legacy-location"],
+            subprocess.run(["java", "-cp", classpath, "dev.vab.andrios.WifiReplay", "legacy-location"],
                            check=True, timeout=20)
 
     def test_display_privacy(self):

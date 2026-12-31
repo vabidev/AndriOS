@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.vab.andrios;
 
 /** DesktopShape.shaped: a desktop window opened again in the device's shape. */
 public final class DesktopShapeTest {

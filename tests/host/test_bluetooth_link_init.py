@@ -7,9 +7,9 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-BT_LINK = ROOT / "app/src/dev/idroid/panel/BluetoothLink.java"
-BT_DISCOVERY = ROOT / "app/src/dev/idroid/panel/BluetoothDiscovery.java"
-BT_ATTRIBUTES = ROOT / "app/src/dev/idroid/panel/BluetoothAttributes.java"
+BT_LINK = ROOT / "app/src/dev/vab/andrios/BluetoothLink.java"
+BT_DISCOVERY = ROOT / "app/src/dev/vab/andrios/BluetoothDiscovery.java"
+BT_ATTRIBUTES = ROOT / "app/src/dev/vab/andrios/BluetoothAttributes.java"
 
 STUBS = {
     "android/Manifest.java": """
@@ -268,8 +268,8 @@ public class Log {
     public static int i(String tag, String msg) { return 0; }
 }
 """,
-    "dev/idroid/panel/BluetoothGattClient.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/BluetoothGattClient.java": """
+package dev.vab.andrios;
 import android.bluetooth.BluetoothDevice;
 import android.content.Context;
 import android.os.ParcelUuid;
@@ -283,8 +283,8 @@ final class BluetoothGattClient {
     void run(Context c, BluetoothDevice d, StructPollfd[] fds) throws ErrnoException, IOException {}
 }
 """,
-    "dev/idroid/panel/BluetoothInquiry.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/BluetoothInquiry.java": """
+package dev.vab.andrios;
 import android.bluetooth.BluetoothAdapter;
 import android.content.Context;
 import android.system.StructPollfd;
@@ -293,8 +293,8 @@ final class BluetoothInquiry {
     static void scan(Context c, StructPollfd[] fds, BluetoothDiscovery d, BluetoothPairing p, long t) {}
 }
 """,
-    "dev/idroid/panel/BluetoothPairing.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/BluetoothPairing.java": """
+package dev.vab.andrios;
 import android.net.LocalSocket;
 final class BluetoothPairing {
     final BluetoothDiscovery.AudioPeers<Object> audio = new BluetoothDiscovery.AudioPeers<>();
@@ -304,21 +304,21 @@ final class BluetoothPairing {
     void stopCarInquiry() {}
 }
 """,
-    "dev/idroid/panel/HomeReady.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/HomeReady.java": """
+package dev.vab.andrios;
 import android.content.Context;
 final class HomeReady {
     static boolean isSince(Context c, long ms) { return false; }
 }
 """,
-    "dev/idroid/panel/Kernel.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/Kernel.java": """
+package dev.vab.andrios;
 final class Kernel {
     static boolean carPlayBluetooth() { return false; }
 }
 """,
-    "dev/idroid/panel/Device.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/Device.java": """
+package dev.vab.andrios;
 import android.content.Context;
 import java.io.File;
 enum Device {
@@ -330,7 +330,7 @@ enum Device {
 }
 
 HARNESS = """
-package dev.idroid.panel;
+package dev.vab.andrios;
 
 import android.app.Activity;
 import android.net.LocalServerSocket;
@@ -401,7 +401,7 @@ class BluetoothLinkInitTest(unittest.TestCase):
                 path = src / rel
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(content, encoding="utf-8")
-            harness = src / "dev/idroid/panel/BluetoothLinkInitHarness.java"
+            harness = src / "dev/vab/andrios/BluetoothLinkInitHarness.java"
             harness.parent.mkdir(parents=True, exist_ok=True)
             harness.write_text(HARNESS, encoding="utf-8")
             sources = [str(p) for p in src.rglob("*.java")] + [str(BT_DISCOVERY), str(BT_ATTRIBUTES), str(BT_LINK)]
@@ -412,7 +412,7 @@ class BluetoothLinkInitTest(unittest.TestCase):
             )
             self.assertEqual(compile_res.returncode, 0, compile_res.stderr)
             run_res = subprocess.run(
-                [java, "-cp", str(classes), "dev.idroid.panel.BluetoothLinkInitHarness"],
+                [java, "-cp", str(classes), "dev.vab.andrios.BluetoothLinkInitHarness"],
                 capture_output=True, text=True,
             )
             self.assertEqual(run_res.returncode, 0, run_res.stderr + run_res.stdout)

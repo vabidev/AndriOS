@@ -53,7 +53,7 @@ const char* kSampleSmaps =
     "Size:               9984 kB\n"
     "Rss:                 980 kB\n"
     "Swap:               3036 kB\n"
-    "7c10eb3000-7c12195000 r-xp 003db000 fe:38 2048632 /data/app/dev.idroid.panel/lib/arm64/libreims_vgpu.so\n"
+    "7c10eb3000-7c12195000 r-xp 003db000 fe:38 2048632 /data/app/dev.vab.andrios/lib/arm64/libreims_vgpu.so\n"
     "Size:              19336 kB\n"
     "Rss:               15544 kB\n"
     "Swap:                512 kB\n"

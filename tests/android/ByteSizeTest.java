@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.vab.andrios;
 
 /** Standalone unit test for {@link ByteSize}. Run directly with {@code javac} and {@code java}. */
 public final class ByteSizeTest {

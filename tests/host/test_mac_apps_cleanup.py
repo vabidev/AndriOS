@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-MAC_APPS_JAVA = ROOT / "app/src/dev/idroid/panel/MacApps.java"
+MAC_APPS_JAVA = ROOT / "app/src/dev/vab/andrios/MacApps.java"
 
 STUBS = {
     "android/app/Activity.java": """\
@@ -127,27 +127,27 @@ public class Toast {
     public void show() {}
 }
 """,
-    "dev/idroid/panel/Pin.java": """\
+    "dev/vab/andrios/Pin.java": """\
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.vab.andrios;
 final class Pin {
     static String[] wrap(String... cmd) { return cmd; }
 }
 """,
-    "dev/idroid/panel/IosFiles.java": """\
+    "dev/vab/andrios/IosFiles.java": """\
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.vab.andrios;
 import android.app.Activity;
 import java.io.File;
 final class IosFiles {
-    static final String AUTHORITY = "dev.idroid.panel.files";
+    static final String AUTHORITY = "dev.vab.andrios.files";
     static final String MAC_DOWNLOADS = "mac-downloads";
     static File macDownloads(Activity a) { return null; }
 }
 """,
-    "dev/idroid/panel/Dialogs.java": """\
+    "dev/vab/andrios/Dialogs.java": """\
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.vab.andrios;
 import android.app.Activity;
 import android.content.DialogInterface;
 final class Dialogs {
@@ -164,9 +164,9 @@ final class Dialogs {
     static Builder builder(Activity a) { return new Builder(); }
 }
 """,
-    "dev/idroid/panel/Device.java": """\
+    "dev/vab/andrios/Device.java": """\
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.vab.andrios;
 import android.app.Activity;
 import java.io.File;
 enum Device {
@@ -175,16 +175,16 @@ enum Device {
     File home(Activity a) { return new File("."); }
 }
 """,
-    "dev/idroid/panel/Installer.java": """\
+    "dev/vab/andrios/Installer.java": """\
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.vab.andrios;
 final class Installer {
     static void enqueue(Runnable r) { r.run(); }
 }
 """,
-    "dev/idroid/panel/R.java": """\
+    "dev/vab/andrios/R.java": """\
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.vab.andrios;
 final class R {
     static final class string {
         static final int files_mac_downloads = 1;
@@ -203,9 +203,9 @@ final class R {
     }
 }
 """,
-    "dev/idroid/panel/MacAppsTest.java": """\
+    "dev/vab/andrios/MacAppsTest.java": """\
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.vab.andrios;
 
 import android.util.Log;
 import java.io.ByteArrayInputStream;
@@ -440,7 +440,7 @@ class MacAppsCleanupTest(unittest.TestCase):
             )
             self.assertEqual(cp_res.returncode, 0, cp_res.stderr)
             run_res = subprocess.run(
-                ["java", "-cp", str(out), "dev.idroid.panel.MacAppsTest"],
+                ["java", "-cp", str(out), "dev.vab.andrios.MacAppsTest"],
                 capture_output=True, text=True, timeout=30,
             )
             self.assertEqual(run_res.returncode, 0, run_res.stdout + run_res.stderr)

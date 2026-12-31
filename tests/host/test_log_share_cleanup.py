@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-LOG_SHARE = ROOT / "app/src/dev/idroid/panel/LogShare.java"
+LOG_SHARE = ROOT / "app/src/dev/vab/andrios/LogShare.java"
 
 STUBS = {
     "android/app/Activity.java": """
@@ -124,8 +124,8 @@ public class PowerManager {
     public int getCurrentThermalStatus() { return 0; }
 }
 """,
-    "dev/idroid/panel/Device.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/Device.java": """
+package dev.vab.andrios;
 import android.content.Context;
 import java.io.File;
 enum Device {
@@ -136,23 +136,23 @@ enum Device {
     File home(Context c) { return new File("."); }
 }
 """,
-    "dev/idroid/panel/ExitReport.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/ExitReport.java": """
+package dev.vab.andrios;
 import android.content.Context;
 class ExitReport {
     static String archiveDetail(Context c, String s) { return ""; }
 }
 """,
-    "dev/idroid/panel/Gpu.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/Gpu.java": """
+package dev.vab.andrios;
 import android.content.Context;
 import java.io.File;
 class Gpu {
     static String driverSummary(Context c, File h) { return ""; }
 }
 """,
-    "dev/idroid/panel/Kernel.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/Kernel.java": """
+package dev.vab.andrios;
 import android.content.Context;
 import java.io.File;
 class Kernel {
@@ -160,8 +160,8 @@ class Kernel {
     static boolean hasFirmware(Context c) { return false; }
 }
 """,
-    "dev/idroid/panel/Setup.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/Setup.java": """
+package dev.vab.andrios;
 import android.content.Context;
 class Setup {
     static final class CpuCheck {
@@ -176,19 +176,19 @@ class Setup {
     static String phantomSummary(Context c) { return ""; }
 }
 """,
-    "dev/idroid/panel/UpdateCheck.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/UpdateCheck.java": """
+package dev.vab.andrios;
 import android.content.Context;
 class UpdateCheck {
     static String currentVersion(Context c) { return "0"; }
 }
 """,
-    "dev/idroid/panel/InstallActivity.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/InstallActivity.java": """
+package dev.vab.andrios;
 class InstallActivity {}
 """,
-    "dev/idroid/panel/LogProvider.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/LogProvider.java": """
+package dev.vab.andrios;
 import android.content.Context;
 import android.net.Uri;
 import java.io.File;
@@ -197,15 +197,15 @@ class LogProvider {
     static Uri uri(File f) { return null; }
 }
 """,
-    "dev/idroid/panel/NetworkSummary.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/NetworkSummary.java": """
+package dev.vab.andrios;
 import java.io.File;
 class NetworkSummary {
     static String ipv4(File f) { return ""; }
 }
 """,
-    "dev/idroid/panel/R.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/R.java": """
+package dev.vab.andrios;
 final class R {
     static final class string {
         static final int exit_title = 1;
@@ -213,15 +213,15 @@ final class R {
     }
 }
 """,
-    "dev/idroid/panel/SettingsActivity.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/SettingsActivity.java": """
+package dev.vab.andrios;
 import android.content.Context;
 class SettingsActivity {
     static String device(Context c) { return ""; }
 }
 """,
-    "dev/idroid/panel/ThermalSnapshot.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/ThermalSnapshot.java": """
+package dev.vab.andrios;
 import java.io.File;
 class ThermalSnapshot {
     static String describe(File f, int s) { return ""; }
@@ -230,7 +230,7 @@ class ThermalSnapshot {
 }
 
 DRIVER = """
-package dev.idroid.panel;
+package dev.vab.andrios;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -445,7 +445,7 @@ class LogShareCleanupTest(unittest.TestCase):
                 path = src / rel
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(code, encoding="utf-8")
-            driver = src / "dev/idroid/panel/LogShareCleanupTest.java"
+            driver = src / "dev/vab/andrios/LogShareCleanupTest.java"
             driver.write_text(DRIVER, encoding="utf-8")
             java_files = [str(LOG_SHARE)] + [str(p) for p in sorted(src.rglob("*.java"))]
             comp = subprocess.run(
@@ -455,7 +455,7 @@ class LogShareCleanupTest(unittest.TestCase):
             )
             self.assertEqual(comp.returncode, 0, comp.stdout + comp.stderr)
             run = subprocess.run(
-                [java, "-cp", str(classes), "dev.idroid.panel.LogShareCleanupTest"],
+                [java, "-cp", str(classes), "dev.vab.andrios.LogShareCleanupTest"],
                 text=True, capture_output=True, timeout=15,
             )
             self.assertEqual(run.returncode, 0, run.stdout + run.stderr)

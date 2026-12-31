@@ -61,7 +61,7 @@ class Ringer {
 class PanelRingerTest(unittest.TestCase):
     @unittest.skipUnless(shutil.which("javac") and shutil.which("java"), "requires JDK")
     def test_reconnect_does_not_undo_change(self):
-        src = (ROOT / "app/src/dev/idroid/panel/PanelLink.java").read_text()
+        src = (ROOT / "app/src/dev/vab/andrios/PanelLink.java").read_text()
         # Include the full declarations, including the actual locking modifiers.
         methods = []
         for name in ("ringer", "sendRinger", "hidKey"):

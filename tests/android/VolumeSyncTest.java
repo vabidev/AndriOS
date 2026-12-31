@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-package dev.idroid.panel;
+package dev.vab.andrios;
 
 /** Verifies two-way volume step quantization prevents 15-step Android vs 16-step iOS echo loops. */
 public final class VolumeSyncTest {

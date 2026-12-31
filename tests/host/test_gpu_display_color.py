@@ -467,7 +467,7 @@ class GpuDisplayColor(unittest.TestCase):
 
     def test_atomic_color_transaction_in_display_c(self):
         self.assertIn('ASurfaceTransaction_fromJava', DISPLAY_C)
-        self.assertIn('Java_dev_idroid_panel_DisplayLink_commitNativeTx', DISPLAY_C)
+        self.assertIn('Java_dev_vab_andrios_DisplayLink_commitNativeTx', DISPLAY_C)
         apply_fn = extract_method(DISPLAY_C, 'static void apply(')
         self.assertIn('if (color_changed && g_tx_from_java && g_apply_with_color)', apply_fn)
 

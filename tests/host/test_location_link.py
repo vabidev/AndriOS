@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 
-PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/idroid/panel"
+PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/vab/andrios"
 
 STUBS = {
     "android.Manifest": """
@@ -141,30 +141,30 @@ STUBS = {
         public static long elapsedRealtimeNanos() { return elapsedNs; }
     """,
     "android.util.Log": "public static int w(String t, String m, Throwable e) { return 0; }",
-    "dev.idroid.panel.BatteryLink": """
+    "dev.vab.andrios.BatteryLink": """
         static final java.util.List<byte[]> posted = new java.util.ArrayList<>();
         static void post(android.content.Context c, byte[] b) { posted.add(b); }
     """,
-    "dev.idroid.panel.CarPlay": """
+    "dev.vab.andrios.CarPlay": """
         static final class Link {}
         static volatile Link active;
         static Link route() { return active; }
     """,
-    "dev.idroid.panel.Device": """
+    "dev.vab.andrios.Device": """
         static final Device PHONE = new Device();
         static Device current(android.content.Context c) { return PHONE; }
     """,
-    "dev.idroid.panel.PanelLink": """
+    "dev.vab.andrios.PanelLink": """
         boolean retired;
         boolean stopped() { return retired; }
     """,
-    "dev.idroid.panel.MotionAxes": """
+    "dev.vab.andrios.MotionAxes": """
         static float filterSpeed(boolean h, float v) { return v; }
         static float filterCourse(boolean hb, float b, boolean hs, float s) { return b; }
     """,
 }
 
-DRIVER = """package dev.idroid.panel;
+DRIVER = """package dev.vab.andrios;
 
 import android.content.Context;
 import android.location.Location;
@@ -449,4 +449,4 @@ class LocationLinkTest(unittest.TestCase):
                             *folder.glob("*.java"),
                             PANEL / "LocationLink.java",
                             PANEL / "LocationProviders.java"], check=True)
-            subprocess.run(["java", "-cp", tmp, "dev.idroid.panel.LocationFilterTest"], check=True, timeout=15)
+            subprocess.run(["java", "-cp", tmp, "dev.vab.andrios.LocationFilterTest"], check=True, timeout=15)

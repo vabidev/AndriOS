@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-PANEL = ROOT / "app/src/dev/idroid/panel"
+PANEL = ROOT / "app/src/dev/vab/andrios"
 
 
 def block(source, signature):
@@ -27,12 +27,12 @@ STUBS = {
             public static java.io.File files;
             public java.io.File getFilesDir() { return files; }
             public Context getApplicationContext() { return this; }
-            public String getPackageName() { return "dev.idroid.panel"; }
+            public String getPackageName() { return "dev.vab.andrios"; }
             public String getString(int id, Object... a) { return id == 1 ? "freed" : "failed"; }
         }""",
     "android/app/Application.java": """package android.app;
         public class Application extends android.content.Context {
-            public static String process = "dev.idroid.panel";
+            public static String process = "dev.vab.andrios";
             public static String getProcessName() { return process; }
             public void onCreate() {}
         }""",
@@ -52,7 +52,7 @@ STUBS = {
             public static Toast makeText(android.content.Context c, String s, int length) { Toast t = new Toast(); t.text = s; return t; }
             public void show() { said.add(text); }
         }""",
-    "dev/idroid/panel/Stubs.java": """package dev.idroid.panel;
+    "dev/vab/andrios/Stubs.java": """package dev.vab.andrios;
         class R { static class string { static final int settings_delete_system_done = 1, settings_delete_system_failed = 2; } }
         class HostPrivilege { static void init(android.content.Context c) {} }
         class Setup {
@@ -61,7 +61,7 @@ STUBS = {
         }""",
 }
 
-DRIVER = """package dev.idroid.panel;
+DRIVER = """package dev.vab.andrios;
 import android.app.Application;
 import android.os.Handler;
 import java.io.File;
@@ -80,11 +80,11 @@ class DeleteResume {
         File trash = Kernel.trash(app), left = new File(trash, "iPhone14,7-root-1/System");
         check(left.mkdirs(), "no tree");
         Files.write(new File(left, "file").toPath(), new byte[1]);
-        Application.process = "dev.idroid.panel:watch";
+        Application.process = "dev.vab.andrios:watch";
         app.onCreate();
         check(!SystemDeletion.running, ":watch deletes beside the main process");
 
-        Application.process = "dev.idroid.panel";
+        Application.process = "dev.vab.andrios";
         app.onCreate();
         check(SystemDeletion.running, "the app started and left the deleted system's files");
         SystemDeletion.resume(app);  // Settings opened meanwhile: one deletion, one message
@@ -116,18 +116,18 @@ class DeleteResumeTest(unittest.TestCase):
             src, files = Path(work) / "src", Path(work) / "files"
             files.mkdir()
             texts = dict(STUBS)
-            texts["dev/idroid/panel/SystemDeletion.java"] = deletion
+            texts["dev/vab/andrios/SystemDeletion.java"] = deletion
             for name, parts in sources.items():
-                texts[f"dev/idroid/panel/{name.split()[0]}.java"] = (
-                    "package dev.idroid.panel; import android.content.Context; import android.os.Build; import java.io.File;\n"
+                texts[f"dev/vab/andrios/{name.split()[0]}.java"] = (
+                    "package dev.vab.andrios; import android.content.Context; import android.os.Build; import java.io.File;\n"
                     f"class {name} {{\n" + "\n".join(parts) + "\n}\n")
-            texts["dev/idroid/panel/DeleteResume.java"] = DRIVER
+            texts["dev/vab/andrios/DeleteResume.java"] = DRIVER
             for name, text in texts.items():
                 path = src / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(text, encoding="utf-8")
             subprocess.run([javac, "-encoding", "UTF-8", "-d", f"{work}/classes", *map(str, src.rglob("*.java"))], check=True)
-            subprocess.run([java, "-cp", f"{work}/classes", "dev.idroid.panel.DeleteResume", str(files)],
+            subprocess.run([java, "-cp", f"{work}/classes", "dev.vab.andrios.DeleteResume", str(files)],
                            check=True, timeout=60)
 
 

@@ -657,7 +657,7 @@ static void openClipboard(LSApplicationWorkspace *ws) {
 }
 
 // Return iOS to whichever app or Home Screen was visible before a clipboard
-// transfer brought iDroid Assistant forward, unless the user already left it.
+// transfer brought AndriOS Assistant forward, unless the user already left it.
 static void restoreClipboard(LSApplicationWorkspace *ws) {
   NSString *current = frontmostApplication();
   char target[sizeof gClipboardRestore.previous];
@@ -843,7 +843,7 @@ static NSString* installEntry(NSString* entry, NSString** name, NSString** insta
     if ([bundleID isEqual:@"dev.idroid.install"] && clipboardContainer(ws, bundleID) &&
         [ws applicationIsInstalled:@"dev.idroid.clip"] &&
         !removeHelper(@"dev.idroid.clip", @"Clip.app"))
-      NSLog(@"Could not retire iDroid Clip");
+      NSLog(@"Could not retire AndriOS Clip");
   }
   return failure;
 }

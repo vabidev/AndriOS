@@ -69,7 +69,7 @@ class CameraStreamTest(unittest.TestCase):
         self.assertEqual(stream.inventory_lenses({}), [])
         self.assertEqual(stream.inventory_lenses({"Back Dual Wide Camera": {}}), [])
 
-    def run_main(self, inventory, argv, expected_lenses, shots, package="dev.idroid.panel"):
+    def run_main(self, inventory, argv, expected_lenses, shots, package="dev.vab.andrios"):
         run_as = ["adb", "shell", "-T", "run-as", package]
         with patch.object(stream.subprocess, "check_output", return_value=json.dumps(inventory).encode()) as read, \
              patch.object(stream, "check_stream") as check:
@@ -107,7 +107,7 @@ class CameraStreamTest(unittest.TestCase):
         check.assert_not_called()
 
     def test_ultra_wide_uses_existing_single_and_burst_capture_commands(self):
-        run_as = ["adb", "shell", "-T", "run-as", "dev.idroid.panel"]
+        run_as = ["adb", "shell", "-T", "run-as", "dev.vab.andrios"]
         for shots in (1, 2):
             with self.subTest(shots=shots):
                 process = StreamProcess(shots)

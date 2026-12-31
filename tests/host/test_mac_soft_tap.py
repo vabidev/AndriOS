@@ -8,10 +8,10 @@ import unittest
 
 from test_panel_fallback_publication import block
 
-PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/idroid/panel"
+PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/vab/andrios"
 
 JAVA = r"""
-package dev.idroid.panel;
+package dev.vab.andrios;
 
 import java.io.ByteArrayOutputStream;
 import java.nio.ByteBuffer;
@@ -92,7 +92,7 @@ class MacSoftTapTest(unittest.TestCase):
             classes = [PANEL / name for name in ("MacKeyMap.java", "PanelOutbox.java", "PanelOutput.java")]
             subprocess.run(["javac", "--release", "8", "-encoding", "UTF-8", "-d", tmp, src, *classes],
                            check=True, timeout=30)
-            subprocess.run(["java", "-cp", tmp, "dev.idroid.panel.SoftTap"], check=True, timeout=10)
+            subprocess.run(["java", "-cp", tmp, "dev.vab.andrios.SoftTap"], check=True, timeout=10)
 
 
 if __name__ == "__main__":

@@ -116,7 +116,7 @@ PANEL_STUBS = {
     "Setup": "public static long freeStorage(android.content.Context c) { return 0; }",
 }
 
-DRIVER = """package dev.idroid.panel;
+DRIVER = """package dev.vab.andrios;
 
 import android.util.Log;
 import java.io.File;
@@ -218,12 +218,12 @@ class GuestFilesCleanupTest(unittest.TestCase):
                     (d / f"{cls}.java").write_text(src + "\n", encoding="utf-8")
                 else:
                     write_stub(root, name, body)
-            pkg_dir = root / "dev/idroid/panel"
+            pkg_dir = root / "dev/vab/andrios"
             pkg_dir.mkdir(parents=True, exist_ok=True)
             for cls, body in PANEL_STUBS.items():
                 kind = "enum" if cls == "Device" else "class"
                 (pkg_dir / f"{cls}.java").write_text(
-                    f"package dev.idroid.panel; public {kind} {cls} {{\n{body}\n}}\n",
+                    f"package dev.vab.andrios; public {kind} {cls} {{\n{body}\n}}\n",
                     encoding="utf-8",
                 )
             (pkg_dir / "Probe.java").write_text(DRIVER, encoding="utf-8")
@@ -232,7 +232,7 @@ class GuestFilesCleanupTest(unittest.TestCase):
                  *root.rglob("*.java"), PANEL / "BootWait.java", PANEL / "GuestFiles.java"],
                 check=True, timeout=30,
             )
-            subprocess.run(["java", "-cp", tmp, "dev.idroid.panel.Probe"], check=True, timeout=20)
+            subprocess.run(["java", "-cp", tmp, "dev.vab.andrios.Probe"], check=True, timeout=20)
 
 
 if __name__ == "__main__":

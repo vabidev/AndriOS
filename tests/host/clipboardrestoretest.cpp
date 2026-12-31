@@ -51,7 +51,7 @@ void test_keep_helper_when_already_open() {
   char target[128];
 
   clipboard_restore_begin(&st, "dev.idroid.install", "dev.idroid.install");
-  check(!st.active, "does not track when user already opened iDroid Assistant");
+  check(!st.active, "does not track when user already opened AndriOS Assistant");
 
   auto action = clipboard_restore_finish(&st, "dev.idroid.install", target, sizeof target);
   check(action == kClipboardRestoreNone, "leaves user-opened helper in place");

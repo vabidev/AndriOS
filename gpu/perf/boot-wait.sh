@@ -15,7 +15,7 @@ S=$HERE/../../scripts
 gpu_target
 # The app comes to the front: only over the launcher or itself (the phone's owner, or another
 # test, may have something else open).
-if ! adb shell 'dumpsys activity activities | grep -a topResumedActivity' | grep -q -E 'dev\.idroid\.panel/|launcher|Launcher'; then
+if ! adb shell 'dumpsys activity activities | grep -a topResumedActivity' | grep -q -E 'dev\.vab\.andrios/|launcher|Launcher'; then
   echo "boot-wait.sh: something else is in front; nothing started" >&2
   exit 1
 fi
@@ -26,7 +26,7 @@ else
   # A failed boot can leave frame records from the previous run behind.
   (set -o pipefail; timeout 170 bash "$S/boot-gpu.sh" --log frames "$@" 2>&1 | tail -1) || exit $?
 fi
-adb shell 'am start -n dev.idroid.panel/.MainActivity >/dev/null 2>&1'
+adb shell 'am start -n dev.vab.andrios/.MainActivity >/dev/null 2>&1'
 dsh "
   i=0
   while [ \$i -lt 45 ]; do

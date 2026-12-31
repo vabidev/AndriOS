@@ -8,8 +8,8 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-SETUP_JAVA = ROOT / "app/src/dev/idroid/panel/Setup.java"
-BYTE_SIZE_JAVA = ROOT / "app/src/dev/idroid/panel/ByteSize.java"
+SETUP_JAVA = ROOT / "app/src/dev/vab/andrios/Setup.java"
+BYTE_SIZE_JAVA = ROOT / "app/src/dev/vab/andrios/ByteSize.java"
 
 STUBS = {
     "android/app/Activity.java": """\
@@ -42,7 +42,7 @@ public class Context {
     public static final int MODE_PRIVATE = 0;
     public SharedPreferences getSharedPreferences(String name, int mode) { return null; }
     public ContentResolver getContentResolver() { return new ContentResolver(); }
-    public String getPackageName() { return "dev.idroid.panel"; }
+    public String getPackageName() { return "dev.vab.andrios"; }
     public <T> T getSystemService(Class<T> c) { return null; }
     public String getString(int id, Object... args) { return ""; }
     public PackageManager getPackageManager() { return null; }
@@ -152,9 +152,9 @@ public class StructUtsname {
     public String release = "6.1.0";
 }
 """,
-    "dev/idroid/panel/BatteryPrompt.java": """\
+    "dev/vab/andrios/BatteryPrompt.java": """\
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.vab.andrios;
 final class BatteryPrompt {
     static final class LaunchDecision {
         boolean clearDismissed;
@@ -165,9 +165,9 @@ final class BatteryPrompt {
     }
 }
 """,
-    "dev/idroid/panel/Device.java": """\
+    "dev/vab/andrios/Device.java": """\
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.vab.andrios;
 import android.content.Context;
 enum Device {
     PHONE, MAC;
@@ -180,9 +180,9 @@ enum Device {
     String name = "iPhone";
 }
 """,
-    "dev/idroid/panel/FirmwareDownload.java": """\
+    "dev/vab/andrios/FirmwareDownload.java": """\
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.vab.andrios;
 import android.content.Context;
 final class FirmwareDownload {
     static long total(Context c) { return 0L; }
@@ -190,9 +190,9 @@ final class FirmwareDownload {
     static boolean hasDownload(Context c) { return false; }
 }
 """,
-    "dev/idroid/panel/Kernel.java": """\
+    "dev/vab/andrios/Kernel.java": """\
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.vab.andrios;
 import android.content.Context;
 import java.io.File;
 final class Kernel {
@@ -200,16 +200,16 @@ final class Kernel {
     static boolean hasFirmware(Context c) { return false; }
 }
 """,
-    "dev/idroid/panel/PhantomGuide.java": """\
+    "dev/vab/andrios/PhantomGuide.java": """\
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.vab.andrios;
 final class PhantomGuide {
     static boolean computerOnly(int sdk) { return false; }
 }
 """,
-    "dev/idroid/panel/R.java": """\
+    "dev/vab/andrios/R.java": """\
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.vab.andrios;
 public final class R {
     public static final class string {
         public static final int minutes = 1;
@@ -220,9 +220,9 @@ public final class R {
     }
 }
 """,
-    "dev/idroid/panel/WatchActivity.java": """\
+    "dev/vab/andrios/WatchActivity.java": """\
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.vab.andrios;
 final class WatchActivity {
     static boolean companion;
 }
@@ -231,7 +231,7 @@ final class WatchActivity {
 
 DRIVER = """\
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.vab.andrios;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -391,7 +391,7 @@ def main_compile_check(setup_java: Path, driver_src: str) -> subprocess.Complete
             p = src / rel
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(body, encoding="utf-8")
-        driver = src / "dev/idroid/panel/SetupPropertyTest.java"
+        driver = src / "dev/vab/andrios/SetupPropertyTest.java"
         driver.parent.mkdir(parents=True, exist_ok=True)
         driver.write_text(driver_src, encoding="utf-8")
         java_files = [str(p) for p in src.rglob("*.java")] + [str(setup_java), str(BYTE_SIZE_JAVA)]
@@ -403,7 +403,7 @@ def main_compile_check(setup_java: Path, driver_src: str) -> subprocess.Complete
         if comp.returncode != 0:
             return comp
         return subprocess.run(
-            ["java", "-cp", str(out), "dev.idroid.panel.SetupPropertyTest"],
+            ["java", "-cp", str(out), "dev.vab.andrios.SetupPropertyTest"],
             capture_output=True,
             text=True,
             timeout=15,

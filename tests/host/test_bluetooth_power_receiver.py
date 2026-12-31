@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-BT_POWER = ROOT / "app/src/dev/idroid/panel/BluetoothPower.java"
+BT_POWER = ROOT / "app/src/dev/vab/andrios/BluetoothPower.java"
 
 STUBS = {
     "android/Manifest.java": """
@@ -33,7 +33,7 @@ public class Activity extends Context {
     public int unregisterCalls;
     public boolean isFinishing() { return false; }
     public boolean isDestroyed() { return false; }
-    public String getPackageName() { return "dev.idroid.panel"; }
+    public String getPackageName() { return "dev.vab.andrios"; }
     public PackageManager getPackageManager() { return new PackageManager(); }
     public void requestPermissions(String[] p, int req) {}
     public void startActivityForResult(Intent i, int req) {}
@@ -141,8 +141,8 @@ public final class R {
     }
 }
 """,
-    "dev/idroid/panel/R.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/R.java": """
+package dev.vab.andrios;
 public final class R {
     public static final class string {
         public static final int bluetooth_permission_off = 1;
@@ -150,8 +150,8 @@ public final class R {
     }
 }
 """,
-    "dev/idroid/panel/BluetoothDiscovery.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/BluetoothDiscovery.java": """
+package dev.vab.andrios;
 final class BluetoothDiscovery {
     static final class AudioPeers<T> {
         void clear() {}
@@ -159,8 +159,8 @@ final class BluetoothDiscovery {
     }
 }
 """,
-    "dev/idroid/panel/BluetoothLink.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/BluetoothLink.java": """
+package dev.vab.andrios;
 import android.app.Activity;
 import android.bluetooth.BluetoothAdapter;
 final class BluetoothLink {
@@ -178,8 +178,8 @@ final class BluetoothLink {
     void accessResult(boolean ok) {}
 }
 """,
-    "dev/idroid/panel/BluetoothPairing.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/BluetoothPairing.java": """
+package dev.vab.andrios;
 import android.app.Activity;
 final class BluetoothPairing {
     final BluetoothDiscovery.AudioPeers<Object> audio = new BluetoothDiscovery.AudioPeers<>();
@@ -189,16 +189,16 @@ final class BluetoothPairing {
     void stop() {}
 }
 """,
-    "dev/idroid/panel/Device.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/Device.java": """
+package dev.vab.andrios;
 import android.content.Context;
 enum Device {
     PHONE;
     static Device current(Context c) { return PHONE; }
 }
 """,
-    "dev/idroid/panel/Dialogs.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/Dialogs.java": """
+package dev.vab.andrios;
 import android.content.Context;
 import android.content.DialogInterface;
 final class Dialogs {
@@ -211,22 +211,22 @@ final class Dialogs {
     }
 }
 """,
-    "dev/idroid/panel/HomeReady.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/HomeReady.java": """
+package dev.vab.andrios;
 import android.content.Context;
 final class HomeReady {
     static boolean isSince(Context c, long ms) { return false; }
 }
 """,
-    "dev/idroid/panel/Installer.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/Installer.java": """
+package dev.vab.andrios;
 import android.content.Context;
 final class Installer {
     static void quickAction(Context c, byte action) {}
 }
 """,
-    "dev/idroid/panel/Kernel.java": """
-package dev.idroid.panel;
+    "dev/vab/andrios/Kernel.java": """
+package dev.vab.andrios;
 final class Kernel {
     static int generation() { return 1; }
 }
@@ -234,7 +234,7 @@ final class Kernel {
 }
 
 HARNESS = """
-package dev.idroid.panel;
+package dev.vab.andrios;
 
 import android.app.Activity;
 
@@ -300,7 +300,7 @@ class BluetoothPowerReceiverTest(unittest.TestCase):
                 path = src / rel
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(content, encoding="utf-8")
-            harness = src / "dev/idroid/panel/BluetoothPowerReceiverHarness.java"
+            harness = src / "dev/vab/andrios/BluetoothPowerReceiverHarness.java"
             harness.parent.mkdir(parents=True, exist_ok=True)
             harness.write_text(HARNESS, encoding="utf-8")
             sources = [str(p) for p in src.rglob("*.java")] + [str(BT_POWER)]
@@ -311,7 +311,7 @@ class BluetoothPowerReceiverTest(unittest.TestCase):
             )
             self.assertEqual(compile_res.returncode, 0, compile_res.stderr)
             run_res = subprocess.run(
-                [java, "-cp", str(classes), "dev.idroid.panel.BluetoothPowerReceiverHarness"],
+                [java, "-cp", str(classes), "dev.vab.andrios.BluetoothPowerReceiverHarness"],
                 capture_output=True, text=True,
             )
             self.assertEqual(run_res.returncode, 0, run_res.stderr + run_res.stdout)

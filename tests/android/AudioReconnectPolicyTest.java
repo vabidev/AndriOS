@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-package dev.idroid.panel;
+package dev.vab.andrios;
 
 /** Verifies AudioReconnectPolicy transitions across boot delays, clean EOF, failed init, and recovery. */
 public final class AudioReconnectPolicyTest {

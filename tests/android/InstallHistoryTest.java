@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.vab.andrios;
 
 // Run with the built app classes, the platform android.jar and kotlin-stdlib.jar on the classpath.
 public final class InstallHistoryTest {

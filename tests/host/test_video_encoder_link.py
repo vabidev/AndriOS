@@ -145,7 +145,7 @@ ENCODER = {
 }
 
 
-DRIVER = """package dev.idroid.panel;
+DRIVER = """package dev.vab.andrios;
 import android.media.MediaCodec;
 import android.media.MediaCodecList;
 import android.net.LocalSocket;
@@ -208,10 +208,10 @@ class VideoEncoderLinkTest(unittest.TestCase):
             sources = [PANEL / name for name in ("AvcProtocol.java", "LocalSocketInput.java", "VideoEncoderLink.java")]
             subprocess.run(["javac", "--release", "8", "-encoding", "UTF-8", "-d", tmp,
                             *root.rglob("*.java"), *sources], check=True, timeout=30)
-            subprocess.run(["java", "-cp", tmp, "dev.idroid.panel.Probe"], check=True, timeout=15)
+            subprocess.run(["java", "-cp", tmp, "dev.vab.andrios.Probe"], check=True, timeout=15)
 
     def test_output_bounds_before_alloc(self):
-        driver = """package dev.idroid.panel;
+        driver = """package dev.vab.andrios;
 import android.media.MediaCodec;
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -267,7 +267,7 @@ public class OutputBoundsProbe {
             sources = [PANEL / name for name in ("AvcProtocol.java", "LocalSocketInput.java", "VideoEncoderLink.java")]
             subprocess.run(["javac", "--release", "8", "-encoding", "UTF-8", "-d", tmp,
                             *root.rglob("*.java"), *sources], check=True, timeout=30)
-            subprocess.run(["java", "-cp", tmp, "dev.idroid.panel.OutputBoundsProbe"], check=True, timeout=15)
+            subprocess.run(["java", "-cp", tmp, "dev.vab.andrios.OutputBoundsProbe"], check=True, timeout=15)
 
 
 if __name__ == "__main__":
