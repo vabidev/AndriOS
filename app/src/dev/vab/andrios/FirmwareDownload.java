@@ -425,7 +425,7 @@ final class FirmwareDownload {
             }
         }
         int expected = onlyMember == null ? device.members.length : 1;
-        if (plan.size() != expected) throw new Failed("the archive lacks members iDroid needs", false);
+        if (plan.size() != expected) throw new Failed("the archive lacks members AndriOS needs", false);
         // The smallest first: what goes wrong with the archive shows in seconds, not after gigabytes.
         java.util.Collections.sort(plan, (x, y) -> Long.compare(x.compressedSize, y.compressedSize));
         for (Member m : plan) {

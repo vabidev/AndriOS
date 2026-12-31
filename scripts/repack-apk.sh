@@ -22,7 +22,10 @@ L="$O/lib/arm64-v8a"
 "$CC" -O2 -Wall -Wextra -fPIE -pie -o "$L/libidroidrelay.so" tools/display-relay.c
 "$CC" -O2 -Wall -Wextra -fPIE -pie -o "$L/libidroidkeygrab.so" app/jni/keygrab.c
 git describe --always --abbrev=64 --dirty --exclude='*' > "$O/assets/revision.txt"
-printf 'name=%s\ncode=%s\n' "${VERSION_NAME:-0.15.1-andrios.2}" "$(git rev-list --count HEAD)" > "$O/version.properties"
+# The iDroid release forked and this fork's commits since, the number the app orders its builds by.
+BASE=0.15.1 BASE_COMMIT=666fa2a1caaedbe0404ad2f207abed73b1f880b3
+: "${VERSION_NAME:=$BASE-$(git rev-list --count $BASE_COMMIT..HEAD)-andrios}"
+printf 'name=%s\ncode=%s\n' "$VERSION_NAME" "$(git rev-list --count HEAD)" > "$O/version.properties"
 [ -f build/debug.keystore ] || keytool -genkeypair -keystore build/debug.keystore -storepass android \
   -keypass android -alias debug -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=AndriOS"
 # The Compose mapping only serves to read obfuscated stack traces; its download failed here.

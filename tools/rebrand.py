@@ -28,7 +28,13 @@ TEXTS = {
     "app/src/dev/vab/andrios/UpdateSite.java": [('REPO = "tiann/iDroid"', f'REPO = "{REPO}"'),
                                                  ('/iDroid-', f'/{NAME}-'), ('"iDroid-', f'"{NAME}-')],
     "app/src/dev/vab/andrios/UpdateCheck.java": [('SITE = "https://idroid.run"', f'SITE = "https://github.com/{REPO}"'),
-                                                  ('"iDroid/"', f'"{NAME}/"')],
+                                                  ('"iDroid/"', f'"{NAME}/"'), ('"iDroid " + version', f'"{NAME} " + version')],
+    "app/src/dev/vab/andrios/AboutPage.kt": [('Text("iDroid"', f'Text("{NAME}"')],
+    "app/src/dev/vab/andrios/BackgroundService.java": [('MediaSession(this, "iDroid")', f'MediaSession(this, "{NAME}")')],
+    "app/src/dev/vab/andrios/ExitReport.java": [('"iDroid "', f'"{NAME} "')],
+    "app/src/dev/vab/andrios/FirmwareDownload.java": [("members iDroid needs", f"members {NAME} needs")],
+    "app/src/dev/vab/andrios/LogShare.java": [('"- iDroid: "', f'"- {NAME}: "'), ("omitted by iDroid", f"omitted by {NAME}")],
+    "tests/android/LogcatCoverageTest.java": [("omitted by iDroid", f"omitted by {NAME}")],
     "scripts/build-apk.sh": [("CN=iDroid debug", f"CN={NAME} debug")],
 }
 
@@ -66,7 +72,9 @@ def main():
     for name in files():
         edit(name, package)
         if name.startswith("app/res/"):
-            edit(name, lambda s: s.replace("iDroid", NAME))
+            # all but the line that credits iDroid
+            edit(name, lambda s: "".join(l if "about_fork" in l else l.replace("iDroid", NAME)
+                                         for l in s.splitlines(True)))
         if name.startswith(("app/", "guest/", "tests/")):
             edit(name, lambda s: re.sub(r"iDroid (Assistant|Clip)\b", NAME + r" \1", s))
     for name, pairs in TEXTS.items():

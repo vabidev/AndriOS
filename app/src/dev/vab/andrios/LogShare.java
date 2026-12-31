@@ -70,7 +70,7 @@ final class LogShare {
     /** This device and app, as a Markdown list: the logs' device.txt. */
     private static String device(Context c) {
         StringBuilder s = new StringBuilder();
-        s.append("- iDroid: ").append(UpdateCheck.currentVersion(c)).append('\n');
+        s.append("- AndriOS: ").append(UpdateCheck.currentVersion(c)).append('\n');
         try (BufferedReader in = new BufferedReader(new InputStreamReader(c.getAssets().open("revision.txt"), "UTF-8"))) {
             String revision = in.readLine();
             if (!TextUtils.isEmpty(revision)) s.append("- APK source revision: ").append(revision).append('\n');
@@ -431,7 +431,7 @@ final class LogShare {
         } catch (RuntimeException ignored) {
             range = "unavailable"; // Optional diagnostics must never cost the raw log.
         }
-        text(out, "logcat-coverage.txt", "Bytes omitted by iDroid: " + (total - size)
+        text(out, "logcat-coverage.txt", "Bytes omitted by AndriOS: " + (total - size)
                 + "\nRead completed: " + complete + "\nFirst and last threadtime (device local): " + range
                 + "\nAndroid may already have discarded earlier entries.\n");
     }
