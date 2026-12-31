@@ -4783,6 +4783,40 @@ int main() {
         g_present_surface_hook = nullptr;
       }
 
+      // K2: One GPU picture the host refuses between two it shows is left out, its layer kept up.
+      // One refused with nothing after it is the panel link's, once 100 ms have gone by.
+      {
+        static std::atomic<int> g_case_k2_hides{0};
+        static std::atomic<uint32_t> g_case_k2_last{0};
+        g_case_k2_hides.store(0);
+        g_present_surface_hook = [](uint32_t surface, bool* copied) -> bool {
+          if (surface == 0) {
+            g_case_k2_hides.fetch_add(1);
+            return true;
+          }
+          const bool shows = surface != 142 && surface != 144;
+          if (shows && copied) *copied = true;
+          g_case_k2_last.store(surface);
+          return shows;
+        };
+        auto asked = [&](uint32_t surf_id) {
+          for (int i = 0; i < 200 && g_case_k2_last.load() != surf_id; ++i)
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+          return g_case_k2_last.load() == surf_id;
+        };
+        const int changed_before = g_changed_calls;
+        for (uint32_t surf_id : {141u, 142u, 143u})
+          check_child("enqueue swap about a refused one", sendFrame(surf_id, surf_id) == 0 && asked(surf_id));
+        check_child("a refused picture between two shown leaves the host's layer up",
+                    g_case_k2_hides.load() == 0 && g_changed_calls == changed_before);
+        check_child("enqueue refused last swap 144", sendFrame(144, 144) == 0 && asked(144));
+        for (int i = 0; i < 400 && g_changed_calls == changed_before; ++i)
+          std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        check_child("a refused last picture goes by the panel link",
+                    g_case_k2_hides.load() == 1 && g_changed_calls > changed_before && wait_front(144));
+        g_present_surface_hook = nullptr;
+      }
+
       // L: Two-plane XR10 (b3a8) scanout validation — accept valid b3a8 surfaces and mark
       // Picture::xr, while rejecting two-plane non-b3a8 surfaces with matching first-plane
       // geometry and b3a8 surfaces with an invalid alpha plane without displacing a valid frame.

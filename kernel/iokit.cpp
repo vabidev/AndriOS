@@ -2880,6 +2880,12 @@ std::atomic<bool> g_front_on_host{false};
 std::atomic<bool> g_host_layer_up{true};
 // Whether the panel link took the screen over from the host since the last look at a still picture.
 std::atomic<bool> g_link_took_over{false};
+// The GPU pictures in a row the host refused with its layer left up, the picture before them on it.
+// A compositor can swap to a surface whose texture is gone for one frame and back at the next:
+// giving the screen to the panel link and back for each blinks. More than this many in a row, or
+// one that stays (show_swaps' look 100 ms after the last swap), goes by the link.
+constexpr uint32_t kRefusedHeld = 3;
+std::atomic<uint32_t> g_refused_held{0};
 
 uint64_t frames_now_ns() {
   struct timespec ts;
@@ -3351,6 +3357,13 @@ bool present(uint32_t swap_id, uint32_t surface_id, Swap* swap = nullptr, bool c
   if (swap && (result == Result::Separate || result == Result::WaitFailed))
     on_host = gpu::present_surface(surface_id, &copied, swap->queued_ns, period_ns, swap_id, not_before_ns, hidden,
                                    pace_hidden);
+  // One the host refused right after one it showed is left out, the picture before kept.
+  if (!on_host && swap && g_front_on_host.load() && !(hidden && *hidden) && g_refused_held.load() < kRefusedHeld) {
+    g_refused_held.fetch_add(1);
+    frame_info_tell(swap_id, 0, 0);
+    return false;
+  }
+  g_refused_held.store(0);
   // A picture the panel link carries (one the CPU made, or one the host refused: it holds no
   // texture of it) is shown only where the host's layer, with the GPU picture before, is hidden.
   g_front_on_host.store(on_host);
@@ -3572,6 +3585,12 @@ void* show_swaps(void*) {
           // of the panel link that takes those: a tool's screenshot.)
           settle = false;
           hold.unlock();
+          // The last picture was refused and none came after it: it is the panel link's to show.
+          if (g_refused_held.exchange(0)) {
+            g_front_on_host.store(false);
+            if (g_host_layer_up.exchange(false)) gpu::present_surface(0);
+            g_link_took_over.store(true);
+          }
           // The hide and the link's picture go to the app by two sockets: one that came to it
           // ahead of the hide was dropped, so the picture that stays is sent once more.
           if (g_link_took_over.exchange(false) && !g_front_on_host.load()) hostlink::changed(true);
@@ -3596,6 +3615,7 @@ void* show_swaps(void*) {
       // and any pending release signals from the previous swap can fire immediately.
       last_present_ms = 0;
       g_display_hidden.store(false, std::memory_order_release);
+      g_refused_held.store(0);
       if (g_front_on_host.exchange(false)) gpu::present_surface(0);
       for (const SwapEvent& e : shown) gpu::event_signal(e.name, e.value);
       shown.clear();

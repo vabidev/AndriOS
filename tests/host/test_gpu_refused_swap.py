@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""A swap the GPU's host refuses is the panel link's to show: the host's layer must hide first."""
+"""Swaps the GPU's host refuses: a few in a row are left out, more are the panel link's to show,
+with the host's layer hidden first."""
 import unittest
 
 import test_gpu_unconfirmed_swap as fixture
@@ -15,9 +16,20 @@ int main(){
   answer_status=0;answer_value=static_cast<uint64_t>(Result::Panel);
   waits=hides=view_posts=scans=hostlink::resends=0;g_link_took_over=false;
   recovery_probe=[&]{assert(scans==0 && "the layer hides before the panel link reads the picture");};
+  // One refused between two the host shows is left out: its layer keeps the picture before.
+  g_refused_held=0;
+  for(uint32_t n=1;n<=kRefusedHeld;++n){
+   Swap left_out;
+   if(!combined){left_out.waits.clear();left_out.signals.clear();}
+   assert(!present(17,20+n,&left_out,combined,123456));
+   assert(g_refused_held==n && hides==0 && scans==0 && hostlink::resends==0);
+   assert(g_front_on_host && g_host_layer_up && !g_link_took_over && "a frame left out blinks");
+  }
+  // More in a row are the panel link's.
   Swap swap;
   if(!combined){swap.waits.clear();swap.signals.clear();}
   assert(!present(17,7,&swap,combined,123456));
+  assert(g_refused_held==0);
   assert(g_front.id==7 && scans==1 && !g_front_on_host);
   assert(hides==1 && "a refused swap leaves the host's old picture over the panel link's");
   // The link's clients dropped its pictures meanwhile: this one is sent though it is the last one.
@@ -42,17 +54,19 @@ int main(){
  // A picture the host took stays on its layer.
  recovery_probe={};
  g_front_on_host=true;
+ g_refused_held=2;  // and it ends the run of refused ones before it
  answer_value=static_cast<uint64_t>(Result::Released);
  hides=scans=hostlink::resends=0;
  Swap swap;
  assert(present(17,9,&swap,true,123456));
  assert(hides==0 && scans==0 && hostlink::resends==0 && g_front_on_host && g_host_layer_up);
+ assert(g_refused_held==0);
 }
 """
 
 
 class RefusedSwap(unittest.TestCase):
-    def test_refused_swap_hides_the_host_layer(self):
+    def test_refused_swaps_are_left_out_then_hide_the_host_layer(self):
         function = fixture.function
         program = (fixture.KERNEL_SETUP + function(fixture.GPU, 'gpulink::SwapResult swap_surface(') + fixture.KERNEL_END
                    + function(fixture.IOKIT, 'bool front_lock(hostlink::Picture* out)')

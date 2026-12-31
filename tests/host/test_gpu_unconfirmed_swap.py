@@ -93,6 +93,8 @@ std::atomic<uint32_t> shared_front{0};
 auto* g_shared_front=&shared_front;
 static bool retire_while_mapping=false;
 std::atomic<bool> g_host_layer_up{true},g_link_took_over{false};
+constexpr uint32_t kRefusedHeld=3;
+std::atomic<uint32_t> g_refused_held{0};
 thread_local uint32_t t_front_read=0;
 bool prepare_picture(uint32_t,uint32_t surface,hostlink::Picture* picture){
  if(retire_while_mapping)shared_front=0;
