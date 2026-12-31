@@ -15,7 +15,7 @@ import subprocess
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 NAME, REPO = "AndriOS", "vabidev/AndriOS"
 # What says where the work comes from, or is about the original.
-KEEP = {"tools/rebrand.py", "LICENSE", "TRADEMARKS.md", "FORK.md", "README.md", "CHANGES.md", "docs/README-idroid.md"}
+KEEP = {"tools/rebrand.py", "LICENSE", "TRADEMARKS.md", "README.md", "README.pt-BR.md"}
 PACKAGE = [
     ("dev.idroid.panel", "dev.vab.andrios"),
     (r"dev\.idroid\.panel", r"dev\.vab\.andrios"),

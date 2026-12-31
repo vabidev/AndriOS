@@ -27,10 +27,10 @@ def main():
     drawable = root / "app/res/drawable"
     (drawable / "ic_launcher_foreground.xml").write_text(vector("@color/logo_left", "@color/logo_right"))
     (drawable / "ic_launcher_monochrome.xml").write_text(vector("#FFFFFF", "#FFFFFF"))
-    paths = "".join(f'<path d="{d}" fill="{c}" stroke="{c}" stroke-width="{ROUND}" stroke-linejoin="round"/>'
+    paths = "".join(f'<path d="{d}" fill="{c}" stroke="{c}" stroke-width="{ROUND}" stroke-linejoin="round"/>\n'
                     for d, c in ((LEFT, BLUE), (RIGHT, CORAL)))
     (root / "assets/andrios-logo.svg").write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="18 18 72 72">{paths}</svg>\n')
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="18 18 72 72">\n{paths}</svg>\n')
 
 
 if __name__ == "__main__":

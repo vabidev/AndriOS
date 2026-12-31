@@ -507,7 +507,7 @@ benchmarking, and [docs/gpu/README.md](gpu/README.md) for driver workaround deep
   `BootAnimation.java` animates the robot tipping its head open and the apple hopping in,
   currently disabled (`PanelView.ANIMATE`) so 60 FPS redraws do not compete for CPU during
   iOS boot. `tools/gen_logo.py` generates the launcher icon vectors and
-  `assets/idroid-logo.svg`.
+  `assets/andrios-logo.svg`.
 - **iOS's end (`Kernel.java`).** `watchEnd` waits for launchd's process, or `watchReattached` for
   that of a system an earlier app process booted. Power Off and Restart in iOS say what they
   want in launchd's exit status and in `ikernel.reboot`: the app closes, or boots iOS again. Any
@@ -1002,7 +1002,6 @@ and malformed names. A standalone guest does not run the system daemons.
 | `tests/guest/` | self-checking test programs that run as iOS processes (built with the iOS SDK, `arm64e`) |
 | `tests/host/` | tests of `ikernel`'s own parts, run on the device |
 | `docs/` | developer documentation and GPU engineering notes |
-| `site/` | the website, [idroid.run](https://idroid.run/), published to GitHub Pages by `.github/workflows/site.yml` on pushes to `main` |
 | `spikes/p0probe.c` | checks what a host allows (seccomp traps, PAuth keys, etc.) |
 | `work/` *(ignored)* | firmware, root file system, prepared cache; under `work/src`, Apple's open sources for reference (`kernel/gen/` was made from [xnu](https://github.com/apple-oss-distributions/xnu) at `xnu-12377.1.9`) and `reims-vgpu`/`metal2vulkan` working copies |
 | `build/` *(ignored)* | all build outputs |
